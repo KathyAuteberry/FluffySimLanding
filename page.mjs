@@ -1,0 +1,208 @@
+// The page's markup. No words in here: they are in text/<language>.mjs.
+import { fights } from './fights.mjs';
+
+const REPO_URL = 'https://raw.githubusercontent.com/KathyAuteberry/plogons/refs/heads/master/mostly-harmless.json';
+const DOCS = 'https://github.com/KathyAuteberry/FluffySim/blob/master/';
+const IN_WEB = ['fru', 'dmu'];
+
+// The usual spread: tanks north and south, healers west and east, melee south, ranged north.
+const SEATS = [
+  ['MT', 'tank', 0], ['ST', 'tank', 180], ['H1', 'healer', 270], ['H2', 'healer', 90],
+  ['D1', 'dps', 225], ['D2', 'dps', 135], ['D3', 'dps', 315], ['D4', 'dps', 45],
+];
+const FIRST_SEAT = 'D3';
+const at = (degrees, radius) => {
+  const a = (degrees * Math.PI) / 180;
+  return [Math.round(300 + Math.sin(a) * radius), Math.round(300 - Math.cos(a) * radius)];
+};
+
+function arena(t) {
+  const marks = [['A', 0, 'a'], ['2', 45, 'b'], ['B', 90, 'b'], ['3', 135, 'c'], ['C', 180, 'c'], ['4', 225, 'd'], ['D', 270, 'd'], ['1', 315, 'a']];
+  const waymark = ([name, angle, colour]) => {
+    const [x, y] = at(angle, 262);
+    return `<text class="mark mark-${colour}" x="${x}" y="${y + 9}">${name}</text>`;
+  };
+  const seat = ([name, role, angle]) => {
+    const [x, y] = at(angle, 188);
+    const [sx, sy] = at(angle, 62);
+    const [ax, ay] = at(angle, 88);
+    const [bx, by] = at(angle, 140);
+    return `<g class="seat ${role}" id="seat-${name}">
+        <circle class="spread" cx="${x}" cy="${y}" r="50"/>
+        <g class="guide"><path d="M${ax} ${ay}L${bx} ${by}" marker-end="url(#tip)"/><circle class="goal" cx="${x}" cy="${y}" r="45"/><circle class="timer" cx="${x}" cy="${y}" r="45" pathLength="100" transform="rotate(-90 ${x} ${y})"/></g>
+        <g class="walk" style="--dx:${sx - x}px;--dy:${sy - y}px"><g transform="translate(${x} ${y})"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">${name}</text></g></g>
+        <text class="you" x="${x}" y="${y + 68}">${t.arena.you}</text>
+      </g>`;
+  };
+  return `<form class="arena" autocomplete="off">
+    <svg viewBox="0 0 600 600" role="img" aria-label="${t.arena.picture}">
+      <defs>
+        <radialGradient id="floor"><stop offset="0" stop-color="#3f58d6"/><stop offset="1" stop-color="#20246f"/></radialGradient>
+        <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker>
+      </defs>
+      <circle cx="300" cy="300" r="296" class="rim"/>
+      <circle cx="300" cy="300" r="284" fill="url(#floor)"/>
+      <g class="lines"><circle cx="300" cy="300" r="236"/><circle cx="300" cy="300" r="140"/><path d="M300 64V536M64 300H536M133 133 467 467M467 133 133 467"/></g>
+      ${marks.map(waymark).join('')}
+      <circle class="danger" cx="300" cy="300" r="106"/>
+      <g class="boss" transform="translate(300 300)"><path class="horn" d="M-30-18C-66-26-66-62-46-78-46-54-34-46-14-42ZM30-18C66-26 66-62 46-78 46-54 34-46 14-42Z"/><path d="M0-50C34-50 46-24 40 4 36 28 18 44 0 58-18 44-36 28-40 4-46-24-34-50 0-50Z"/><path class="eye" d="M-28-8-8 4-12 14Q-28 10-28-8ZM28-8 8 4 12 14Q28 10 28-8Z"/></g>
+      ${SEATS.map(seat).join('\n      ')}
+    </svg>
+    <fieldset>
+      <legend>${t.arena.pick}</legend>
+      ${SEATS.map(([name, role]) => `<label class="${role}"><input type="radio" name="seat" value="${name}"${name === FIRST_SEAT ? ' checked' : ''}><span>${name}</span></label>`).join('')}
+    </fieldset>
+    <p>${t.arena.note}</p>
+  </form>`;
+}
+
+function shot(name, t, have, draft) {
+  const [title, alt] = t.shots[name];
+  if (have.has(name)) return `<figure class="shot"><img src="{root}shots/${name}.webp" alt="${alt}" width="1600" height="900" loading="lazy"><figcaption>${title}</figcaption></figure>`;
+  return !draft ? '' : `<figure class="shot todo"><div><b>${t.shots.todo}</b><span>shots/${name}.webp</span></div><figcaption>${title}</figcaption></figure>`;
+}
+
+function fight({ id, strategies, state }, t) {
+  const f = t.fights;
+  const { name, mechanics } = t.fightNames[id];
+  const states = state.split(' ');
+  const count = mechanics.reduce((n, [, list]) => n + list.length, 0);
+  if (count !== states.length) throw new Error(`${t.lang}: ${id} has ${count} mechanics in the text and ${states.length} in fights.mjs`);
+  const track = (strategy, i) => {
+    const marks = states.map((s) => s[i]);
+    const done = marks.filter((s) => s !== '-').length;
+    return `<span class="track"><b>${f.strategy[strategy]}</b><span class="pips" aria-hidden="true">${done ? marks.map((s) => `<i class="s-${s === '-' ? 'n' : s}"></i>`).join('') : ''}</span><span class="count">${done ? f.summary(done, marks.length) : f.none}</span></span>`;
+  };
+  const tag = IN_WEB.includes(id) ? f.webSoon : '';
+  let n = 0;
+  const rows = mechanics.map(([phase, list]) => list.map((mechanic, i) => {
+    const s = states[n++];
+    return `<tr>${i ? '' : `<th scope="rowgroup" rowspan="${list.length}">${phase}</th>`}<td>${mechanic}${s.endsWith('L') ? ` <em>${f.learn}</em>` : ''}</td>${strategies.map((_, k) => `<td class="s s-${s[k] === '-' ? 'n' : s[k]}">${f.state[s[k]]}</td>`).join('')}</tr>`;
+  }).join('')).map((r) => `<tbody>${r}</tbody>`).join('');
+  return `<details class="fight">
+      <summary><span class="name">${name}${tag ? `<small>${tag}</small>` : ''}</span><span class="tracks">${strategies.map(track).join('')}</span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">${f.phase}</th><th scope="col">${f.mechanic}</th>${strategies.map((s) => `<th scope="col">${f.strategy[s]}</th>`).join('')}</tr></thead>${rows}</table></div>
+    </details>`;
+}
+
+const wrap = (figures) => (figures ? `<div class="shots">${figures}</div>` : '');
+
+/** @param {{t: object, languages: {code: string, name: string, path: string}[], shots: Set<string>, draft: boolean}} options */
+export function page({ t, languages, shots, draft }) {
+  const list = (items) => items.map((x) => `<li>${x}</li>`).join('');
+  const pair = ([title, body]) => `<li><h3>${title}</h3><p>${body}</p></li>`;
+  const others = languages.filter((l) => l.code !== t.lang);
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>${t.title}</title>
+<meta name="description" content="${t.description}">
+<meta property="og:title" content="${t.title}">
+<meta property="og:description" content="${t.description}">
+<link rel="icon" href="{root}icon.png">
+<link rel="stylesheet" href="{root}style.css">
+</head>
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+<header class="band">
+  <a class="brand" href="#main"><img src="{root}icon.png" alt="" width="40" height="40">FluffySim</a>
+  <nav aria-label="${t.nav.label}">
+    <a href="#play">${t.nav.play}</a><a href="#fights">${t.nav.fights}</a><a href="#install">${t.nav.install}</a><a href="#friends">${t.nav.friends}</a>
+    ${others.map((l) => `<a href="{root}${l.path}" lang="${l.code}" hreflang="${l.code}">${l.name}</a>`).join('')}
+  </nav>
+</header>
+<main id="main">
+<section class="hero band">
+  <div>
+    <img src="{root}fluffysim.webp" alt="" width="320" height="320">
+    <h1>${t.hero.title}</h1>
+    <p>${t.hero.lead}</p>
+    <div class="actions"><a class="button" href="#install">${t.hero.plugin}</a><a class="button second" href="#web">${t.hero.web}</a></div>
+  </div>
+  ${arena(t)}
+</section>
+
+<section class="band" id="play">
+  <h2>${t.play.title}</h2>
+  <div class="ways">
+    <article>
+      <h3>${t.play.plugin.name}</h3>
+      <p>${t.play.plugin.where}</p>
+      <ul>${list(t.play.plugin.points)}</ul>
+      <a class="button" href="#install">${t.play.plugin.action}</a>
+    </article>
+    <article class="web" id="web">
+      <h3>${t.play.web.name}</h3>
+      <p>${t.play.web.where}</p>
+      <p class="soon">${t.play.web.soon}</p>
+      <ul>${list(t.play.web.points)}</ul>
+      <a class="button second" href="#web-files">${t.play.web.action}</a>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="learn">
+  <h2>${t.modes.title}</h2>
+  <p class="lead">${t.modes.lead}</p>
+  <ol class="steps">${t.modes.steps.map(pair).join('')}</ol>
+  ${wrap(shot('learn', t, shots, draft) + shot('web', t, shots, draft))}
+  <details><summary>${t.modes.moreTitle}</summary><dl>${t.modes.more.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
+</section>
+
+<section class="band" id="fights">
+  <h2>${t.fights.title}</h2>
+  <p class="lead">${t.fights.lead}</p>
+  <ul class="key"><li>${t.fights.key}</li>${['v', 'p', 'a'].map((s) => `<li><i class="s-${s}"></i><span><b>${t.fights.state[s]}</b>: ${t.fights.stateHelp[s]}</span></li>`).join('')}<li><i class="s-n"></i><b>${t.fights.state['-']}</b></li></ul>
+  <div class="fights">
+    ${fights.map((f) => fight(f, t)).join('\n    ')}
+  </div>
+  <p>${t.fights.other} <a href="${DOCS}docs/user-guide/SUPPORTED-ENCOUNTERS.md">${t.fights.otherLink}</a></p>
+</section>
+
+<section class="band tint" id="install">
+  <h2>${t.install.title}</h2>
+  <p class="lead">${t.install.before}</p>
+  <div class="split">
+    <ol class="numbered">${t.install.steps.map((s, i) => `<li>${s}${i === 1 ? `<div class="address"><code id="repo">${REPO_URL}</code><button type="button" id="copy" data-done="${t.install.copied}" hidden>${t.install.copy}</button></div>` : ''}</li>`).join('')}</ol>
+    ${shot('window', t, shots, draft)}
+  </div>
+  <p class="notice">${t.install.leave}</p>
+  <p><a href="${DOCS}docs/user-guide/README.md">${t.install.guide}</a></p>
+</section>
+
+<section class="band" id="friends">
+  <h2>${t.friends.title}</h2>
+  <p class="lead">${t.friends.lead}</p>
+  <ol class="steps three">${t.friends.steps.map(pair).join('')}</ol>
+  <p>${t.friends.limits} <a href="${DOCS}AnoMech.Relay.Host/README.md">${t.friends.own}</a></p>
+</section>
+
+<section class="band tint" id="questions">
+  <h2>${t.questions.title}</h2>
+  ${t.questions.items.map(([id, q, a]) => `<details id="${id}"${id === 'web-files' ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n  ')}
+</section>
+</main>
+
+<footer class="band">
+  <p>${t.footer.credit}</p>
+  <p>${t.footer.licence}</p>
+  <p>${t.footer.legal} ${t.footer.privacy}</p>
+</footer>
+<script>
+{
+  // Only a convenience: the address can be selected and copied without it.
+  const button = document.getElementById('copy');
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
+      .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
+  }
+}
+</script>
+</body>
+</html>
+`;
+}

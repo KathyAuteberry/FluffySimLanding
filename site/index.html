@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FluffySim: practise FFXIV ultimates</title>
+<meta name="description" content="Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.">
+<meta property="og:title" content="FluffySim: practise FFXIV ultimates">
+<meta property="og:description" content="Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="band">
+  <a class="brand" href="#main"><img src="icon.png" alt="" width="40" height="40">FluffySim</a>
+  <nav aria-label="On this page">
+    <a href="#play">Ways to play</a><a href="#fights">Fights</a><a href="#install">Install</a><a href="#friends">With friends</a>
+    
+  </nav>
+</header>
+<main id="main">
+<section class="hero band">
+  <div>
+    <img src="fluffysim.webp" alt="" width="320" height="320">
+    <h1>Practise FFXIV ultimates, alone or with friends</h1>
+    <p>FluffySim is a practice simulator. Pick one mechanic, take your role and play it as often as you like. Bots fill every seat your friends don’t.</p>
+    <div class="actions"><a class="button" href="#install">Install the plugin</a><a class="button second" href="#web">Browser version, coming soon</a></div>
+  </div>
+  <form class="arena" autocomplete="off">
+    <svg viewBox="0 0 600 600" role="img" aria-label="Drawing of an arena from above: a boss in the middle and eight players on their spread spots around it.">
+      <defs>
+        <radialGradient id="floor"><stop offset="0" stop-color="#3f58d6"/><stop offset="1" stop-color="#20246f"/></radialGradient>
+        <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker>
+      </defs>
+      <circle cx="300" cy="300" r="296" class="rim"/>
+      <circle cx="300" cy="300" r="284" fill="url(#floor)"/>
+      <g class="lines"><circle cx="300" cy="300" r="236"/><circle cx="300" cy="300" r="140"/><path d="M300 64V536M64 300H536M133 133 467 467M467 133 133 467"/></g>
+      <text class="mark mark-a" x="300" y="47">A</text><text class="mark mark-b" x="485" y="124">2</text><text class="mark mark-b" x="562" y="309">B</text><text class="mark mark-c" x="485" y="494">3</text><text class="mark mark-c" x="300" y="571">C</text><text class="mark mark-d" x="115" y="494">4</text><text class="mark mark-d" x="38" y="309">D</text><text class="mark mark-a" x="115" y="124">1</text>
+      <circle class="danger" cx="300" cy="300" r="106"/>
+      <g class="boss" transform="translate(300 300)"><path class="horn" d="M-30-18C-66-26-66-62-46-78-46-54-34-46-14-42ZM30-18C66-26 66-62 46-78 46-54 34-46 14-42Z"/><path d="M0-50C34-50 46-24 40 4 36 28 18 44 0 58-18 44-36 28-40 4-46-24-34-50 0-50Z"/><path class="eye" d="M-28-8-8 4-12 14Q-28 10-28-8ZM28-8 8 4 12 14Q28 10 28-8Z"/></g>
+      <g class="seat tank" id="seat-MT">
+        <circle class="spread" cx="300" cy="112" r="50"/>
+        <g class="guide"><path d="M300 212L300 160" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="112" r="45"/><circle class="timer" cx="300" cy="112" r="45" pathLength="100" transform="rotate(-90 300 112)"/></g>
+        <g class="walk" style="--dx:0px;--dy:126px"><g transform="translate(300 112)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">MT</text></g></g>
+        <text class="you" x="300" y="180">You</text>
+      </g>
+      <g class="seat tank" id="seat-ST">
+        <circle class="spread" cx="300" cy="488" r="50"/>
+        <g class="guide"><path d="M300 388L300 440" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="488" r="45"/><circle class="timer" cx="300" cy="488" r="45" pathLength="100" transform="rotate(-90 300 488)"/></g>
+        <g class="walk" style="--dx:0px;--dy:-126px"><g transform="translate(300 488)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">ST</text></g></g>
+        <text class="you" x="300" y="556">You</text>
+      </g>
+      <g class="seat healer" id="seat-H1">
+        <circle class="spread" cx="112" cy="300" r="50"/>
+        <g class="guide"><path d="M212 300L160 300" marker-end="url(#tip)"/><circle class="goal" cx="112" cy="300" r="45"/><circle class="timer" cx="112" cy="300" r="45" pathLength="100" transform="rotate(-90 112 300)"/></g>
+        <g class="walk" style="--dx:126px;--dy:0px"><g transform="translate(112 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H1</text></g></g>
+        <text class="you" x="112" y="368">You</text>
+      </g>
+      <g class="seat healer" id="seat-H2">
+        <circle class="spread" cx="488" cy="300" r="50"/>
+        <g class="guide"><path d="M388 300L440 300" marker-end="url(#tip)"/><circle class="goal" cx="488" cy="300" r="45"/><circle class="timer" cx="488" cy="300" r="45" pathLength="100" transform="rotate(-90 488 300)"/></g>
+        <g class="walk" style="--dx:-126px;--dy:0px"><g transform="translate(488 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H2</text></g></g>
+        <text class="you" x="488" y="368">You</text>
+      </g>
+      <g class="seat dps" id="seat-D1">
+        <circle class="spread" cx="167" cy="433" r="50"/>
+        <g class="guide"><path d="M238 362L201 399" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="433" r="45"/><circle class="timer" cx="167" cy="433" r="45" pathLength="100" transform="rotate(-90 167 433)"/></g>
+        <g class="walk" style="--dx:89px;--dy:-89px"><g transform="translate(167 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D1</text></g></g>
+        <text class="you" x="167" y="501">You</text>
+      </g>
+      <g class="seat dps" id="seat-D2">
+        <circle class="spread" cx="433" cy="433" r="50"/>
+        <g class="guide"><path d="M362 362L399 399" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="433" r="45"/><circle class="timer" cx="433" cy="433" r="45" pathLength="100" transform="rotate(-90 433 433)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:-89px"><g transform="translate(433 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D2</text></g></g>
+        <text class="you" x="433" y="501">You</text>
+      </g>
+      <g class="seat dps" id="seat-D3">
+        <circle class="spread" cx="167" cy="167" r="50"/>
+        <g class="guide"><path d="M238 238L201 201" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="167" r="45"/><circle class="timer" cx="167" cy="167" r="45" pathLength="100" transform="rotate(-90 167 167)"/></g>
+        <g class="walk" style="--dx:89px;--dy:89px"><g transform="translate(167 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D3</text></g></g>
+        <text class="you" x="167" y="235">You</text>
+      </g>
+      <g class="seat dps" id="seat-D4">
+        <circle class="spread" cx="433" cy="167" r="50"/>
+        <g class="guide"><path d="M362 238L399 201" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="167" r="45"/><circle class="timer" cx="433" cy="167" r="45" pathLength="100" transform="rotate(-90 433 167)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:89px"><g transform="translate(433 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D4</text></g></g>
+        <text class="you" x="433" y="235">You</text>
+      </g>
+    </svg>
+    <fieldset>
+      <legend>Your seat</legend>
+      <label class="tank"><input type="radio" name="seat" value="MT"><span>MT</span></label><label class="tank"><input type="radio" name="seat" value="ST"><span>ST</span></label><label class="healer"><input type="radio" name="seat" value="H1"><span>H1</span></label><label class="healer"><input type="radio" name="seat" value="H2"><span>H2</span></label><label class="dps"><input type="radio" name="seat" value="D1"><span>D1</span></label><label class="dps"><input type="radio" name="seat" value="D2"><span>D2</span></label><label class="dps"><input type="radio" name="seat" value="D3" checked><span>D3</span></label><label class="dps"><input type="radio" name="seat" value="D4"><span>D4</span></label>
+    </fieldset>
+    <p>You take one seat, bots play the other seven.</p>
+  </form>
+</section>
+
+<section class="band" id="play">
+  <h2>Two ways to play</h2>
+  <div class="ways">
+    <article>
+      <h3>The plugin</h3>
+      <p>Inside the game, with everything FluffySim has</p>
+      <ul><li>Seven ultimates</li><li>You play your own character, in the real arenas</li><li>You keep your own HUD, your settings and your other plugins</li><li>Runs in an inn room, or from the title screen without logging in</li><li>Needs XIVLauncher with Dalamud</li></ul>
+      <a class="button" href="#install">How to install it</a>
+    </article>
+    <article class="web" id="web">
+      <h3>FluffySim Web</h3>
+      <p>In your browser, with no plugin to install</p>
+      <p class="soon">Coming soon</p>
+      <ul><li>Starts with two ultimates: Futures Rewritten and Dancing Mad</li><li>The mechanics and the bots work as they do in the plugin</li><li>Needs a computer with your own copy of FFXIV installed</li><li>Your game files are read in the browser and never uploaded</li></ul>
+      <a class="button second" href="#web-files">Why it needs your game</a>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="learn">
+  <h2>Learn a mechanic in four steps</h2>
+  <p class="lead">FluffySim has a lot of buttons. These are the four things worth knowing on your first day.</p>
+  <ol class="steps"><li><h3>Watch it</h3><p>Choose <b>JESUS TAKE THE WHEEL</b>. A bot plays your role and the camera follows it, so you can see where you will have to be.</p></li><li><h3>Be guided through it</h3><p>Choose <b>Learn</b>. You move yourself, while a ring on the ground shows where to go, an arrow shows the way and a panel says what to do. Many mechanics have it, but not all.</p></li><li><h3>Practise it</h3><p>Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready.</p></li><li><h3>Bring your friends</h3><p>Choose <b>Multiplayer</b>. Up to seven friends join with a code, and bots play the seats nobody takes.</p></li></ol>
+  
+  <details><summary>More settings, for later</summary><dl><div><dt>God Mode</dt><dd>Mistakes that would kill you don’t end the run, unless the whole party would be down.</dd></div><div><dt>Pause</dt><dd>Freeze the run and look at where everyone stands.</dd></div><div><dt>Easy and Hard bots</dt><dd>Changes how the bots move, not the strategy.</dd></div><div><dt>Hide the party</dt><dd>Practise reading your own cues without watching the others.</dd></div><div><dt>Pick your assignment</dt><dd>In some fights you can ask for a certain debuff, marker or job in the strategy.</dd></div><div><dt>Slow motion</dt><dd>Learn Mode can slow the fight to half speed around the moments you have to move.</dd></div></dl></details>
+</section>
+
+<section class="band" id="fights">
+  <h2>Which fights are in</h2>
+  <p class="lead">The strategies are the ones used in Japan: Elemental and Mana. Open a fight to see every mechanic.</p>
+  <ul class="key"><li>Each mark is one mechanic.</li><li><i class="s-v"></i><span><b>Verified</b>: checked against recordings of the real fight</span></li><li><i class="s-p"></i><span><b>Playable</b>: complete and playtested, not yet checked against a recording</span></li><li><i class="s-a"></i><span><b>Alpha</b>: playable from start to end, but timings, bot spots or details may still change</span></li><li><i class="s-n"></i><b>Not in yet</b></li></ul>
+  <div class="fights">
+    <details class="fight">
+      <summary><span class="name">Futures Rewritten<small>In the first browser version</small></span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 of 12</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 of 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="1">P1 Fatebreaker</th><td>Fall of Faith</td><td class="s s-v">Verified</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P2 Usurper of Frost</th><td>Diamond Dust</td><td class="s s-v">Verified</td><td class="s s-v">Verified</td></tr><tr><td>Mirror, Mirror</td><td class="s s-v">Verified</td><td class="s s-v">Verified</td></tr><tr><td>Light Rampant</td><td class="s s-v">Verified</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Oracle of Darkness</th><td>Ultimate Relativity <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Apocalypse <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 Gaia and Shiva</th><td>Darklit Dragonsong</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Crystallize Time <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P5 Pandora</th><td>Fulgent Blade <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Paradise Regained</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Polarizing Strikes</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Pandora’s Box (enrage)</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">Dancing Mad<small>In the first browser version</small></span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-v"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">4 of 15</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-p"></i><i class="s-p"></i><i class="s-p"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 of 15</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1</th><td>Graven Image 1 <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Graven Image 2 <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Graven Image 3 <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2</th><td>Forsaken <em>Learn Mode</em></td><td class="s s-n">Not in yet</td><td class="s s-v">Verified</td></tr><tr><td>Trine <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3</th><td>Elements <em>Learn Mode</em></td><td class="s s-n">Not in yet</td><td class="s s-p">Playable</td></tr><tr><td>Limit Cut <em>Learn Mode</em></td><td class="s s-n">Not in yet</td><td class="s s-p">Playable</td></tr><tr><td>Black Hole <em>Learn Mode</em></td><td class="s s-n">Not in yet</td><td class="s s-p">Playable</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4</th><td>Kefka Says <em>Learn Mode</em></td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P5</th><td>Ultima Repeater</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr><tr><td>Flood</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr><tr><td>Maddening Orchestra</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr><tr><td>Celestriad</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr><tr><td>Exaflares</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr><tr><td>Forsaken and Forsaken Null</td><td class="s s-n">Not in yet</td><td class="s s-a">Alpha</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Omega Protocol</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">12 of 17</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">not in yet</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 Omega</th><td>Program Loop <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Pantokrator <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2 Omega-M/F</th><td>Party Synergy <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Limitless Synergy <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3 Omega Reconfigured</th><td>Transition <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Hello, World <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Oversampled Wave Cannon <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 Blue Screen</th><td>Blue Screen <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P5 Run: Dynamis</th><td>Delta <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Sigma <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Omega <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 Alpha Omega</th><td>Cosmo Memory</td><td class="s s-n">Not in yet</td><td class="s s-n">Not in yet</td></tr><tr><td>Cosmo Arrow and Cosmo Dive</td><td class="s s-n">Not in yet</td><td class="s s-n">Not in yet</td></tr><tr><td>Unlimited Wave Cannon and Wave Cannon</td><td class="s s-n">Not in yet</td><td class="s s-n">Not in yet</td></tr><tr><td>Cosmo Arrow and Wave Cannon</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Cosmo Meteor</td><td class="s s-n">Not in yet</td><td class="s s-n">Not in yet</td></tr><tr><td>Magic Number</td><td class="s s-n">Not in yet</td><td class="s s-n">Not in yet</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">Dragonsong’s Reprise</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i></span><span class="count">23 of 23</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">not in yet</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 The Holy See</th><td>Hyperdimensional Slash</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Playstation</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Pure of Heart</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 King Thordan</th><td>Strength of the Ward, part 1</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Strength of the Ward, part 2</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Sanctity of the Ward, part 1: Sacred Severs</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Sanctity of the Ward, part 2: Meteors <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Nidhogg</th><td>Dive from Grace <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Geirskogul towers <em>Learn Mode</em></td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 Eyes</th><td>Eyes</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Saving Haurchefant</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P5 Alternate Thordan</th><td>Wrath of the Heavens</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Death of the Heavens</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 Double Dragons</th><td>Wyrmsbreath 1</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Akh Afah and Hallowed Wings 1</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Wroth Flames</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Akh Afah and Hallowed Wings 2</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Wyrmsbreath 2</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Cauterize</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P7 Dragon-king Thordan</th><td>Exaflare’s Edge</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Akh Morn’s Edge</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Gigaflare’s Edge</td><td class="s s-v">Verified</td><td class="s s-n">Not in yet</td></tr><tr><td>Morn Afah’s Edge</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Epic of Alexander</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 of 12</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 of 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 Living Liquid</th><td>Jagd Dolls</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Protean Waves</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">Intermission 1</th><td>Limit Cut</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 Brute Justice and Cruise Chaser</th><td>Nisi, water and lightning</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">Intermission 2</th><td>Temporal Stasis</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Alexander Prime</th><td>Inception Formation</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Wormhole Formation <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="5">P4 Perfect Alexander</th><td>Forced March (Final Word)</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Fate Calibration α</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Fate Calibration β</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Exatrines</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr><tr><td>Temporal Prison</td><td class="s s-a">Alpha</td><td class="s s-v">Verified</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Weapon’s Refrain</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">11 of 11</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">not in yet</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 Garuda</th><td>Friction (from the pull)</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Midruda</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Waking Garuda</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">I1</th><td>Ifrit Dash</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 Ifrit</th><td>Infernal Nails and both Crimson Cyclones</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Titan</th><td>Waking Titan</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Woken Titan and Mario Kart</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P4 The Ultima Weapon</th><td>Ultimate Predation</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Ultimate Annihilation</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Ultimate Suppression</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Primal Roulette</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Unending Coil of Bahamut</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 of 15</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">not in yet</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Phase</th><th scope="col">Mechanic</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 Twintania</th><td>Twisters and Fireball</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Liquid Hell and Hatch</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Heavensfall</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 Nael deus Darnus</th><td>Quotes <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Bahamut’s Favor <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Divebombs</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Seventh Umbral Era</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P3 Bahamut Prime</th><td>Quickmarch Trio</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Blackfire Trio</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Fellruin Trio</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Heavensfall Trio</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Tenstrike Trio</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr><tr><td>Grand Octet</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 Adds</th><td>Twintania and Nael <em>Learn Mode</em></td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P5 Golden Bahamut</th><td>Exaflares, Akh Morn and Morn Afah</td><td class="s s-a">Alpha</td><td class="s s-n">Not in yet</td></tr></tbody></table></div>
+    </details>
+  </div>
+  <p>AnoMech’s own scenarios are in the menu too, some of them with North American and European strategies. <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/SUPPORTED-ENCOUNTERS.md">See the full list</a></p>
+</section>
+
+<section class="band tint" id="install">
+  <h2>Install the plugin</h2>
+  <p class="lead">You need <a href="https://goatcorp.github.io/">XIVLauncher</a> with Dalamud turned on. If you use AnoMech, disable it first: the two must never run together.</p>
+  <div class="split">
+    <ol class="numbered"><li>Start the game through XIVLauncher and type <code>/xlsettings</code> in the chat.</li><li>Open <b>Experimental</b> and find <b>Custom Plugin Repositories</b>. Add this address, make sure it is enabled, and save:<div class="address"><code id="repo">https://raw.githubusercontent.com/KathyAuteberry/plogons/refs/heads/master/mostly-harmless.json</code><button type="button" id="copy" data-done="Copied" hidden>Copy</button></div></li><li>Type <code>/xlplugins</code>, search for <b>FluffySim</b> and press <b>Install</b>.</li><li>Go into an inn room and type <code>/fluffysim</code>. Pick a fight, your role and a strategy, then press <b>Start</b>.</li></ol>
+    
+  </div>
+  <p class="notice">When you are done, press <b>Return to inn</b> or <b>Leave</b> and wait until you are back in the inn. Closing the window does not end the run.</p>
+  <p><a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/README.md">Read the full guide</a></p>
+</section>
+
+<section class="band" id="friends">
+  <h2>Play with friends</h2>
+  <p class="lead">There is no server to set up. Everyone needs the plugin in the same version and has to be in an inn room.</p>
+  <ol class="steps three"><li><h3>Host</h3><p>One of you opens <code>/fluffysim</code>, picks <b>Multiplayer</b>, presses <b>Host</b> and sends the code to the others.</p></li><li><h3>Join</h3><p>The others pick <b>Multiplayer</b>, type the code and press <b>Join</b>.</p></li><li><h3>Start</h3><p>The host picks the fight and the strategy. Bots take the empty seats, and everyone stays together for the next try.</p></li></ol>
+  <p>Multiplayer is new, and some fights don’t support it yet; those are greyed out. Pause, Learn Mode and JESUS TAKE THE WHEEL only work when you play alone. The server is in Japan. <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/AnoMech.Relay.Host/README.md">Run your own server instead</a></p>
+</section>
+
+<section class="band tint" id="questions">
+  <h2>Good to know</h2>
+  <details id="web-files" open><summary>Why does the browser version need my own copy of the game?</summary><p>The arenas, bosses, effects and music belong to Square Enix, so FluffySim Web doesn’t come with them. You choose your FFXIV folder, and the page reads what your fight needs. It keeps those files in your browser, so the next visit starts faster. Nothing from your game is uploaded. Chrome and similar browsers may ask whether to “upload” the folder; that is only their word for letting a page read it.</p></details>
+  <details id="web-needs"><summary>What will the browser version run on?</summary><p>A computer with FFXIV installed; phones and tablets have no game folder to read. The first fight takes about 3 minutes to prepare on a fast computer and about 350 MB of space, on top of a first download of a little over 100 MB. So far it has only been tried in Chromium browsers, the family Chrome and Edge belong to.</p></details>
+  <details id="server"><summary>Does the plugin send anything to the FFXIV servers?</summary><p>The fight runs on your own computer, and FluffySim is built to keep the simulated fight from reaching the game’s servers. That is a protection, not a promise that using it is free of risk. While you are in a simulation, some normal online events, such as party changes and ready checks, may not appear until you leave.</p></details>
+  <details id="real"><summary>Is it exactly like the real fight?</summary><p>Not always. Mechanics marked “Verified” have their timings, positions and assignments checked against recordings of the real fight. Some damage and timing is still approximate, and only the actions that matter for the mechanics work, not your whole rotation.</p></details>
+  <details id="offline"><summary>Can I practise without logging in?</summary><p>Yes. With the plugin loaded, log out to the title screen, wait ten seconds and choose <b>FluffySim offline mode</b>. Back up your character settings before the first time, and read <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/README.md#title-screen-offline-practice">how offline mode works</a>.</p></details>
+  <details id="anomech"><summary>I already use AnoMech. Can I switch?</summary><p>Yes. Disable AnoMech before you install FluffySim, and your settings carry over on the first start. The <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/INSTALLATION.md#upgrade-from-anomech">upgrade steps</a> cover the details.</p></details>
+  <details id="help"><summary>Something is wrong, or a fight is missing. How can I help?</summary><p>Report it on <a href="https://github.com/KathyAuteberry/FluffySim/issues">GitHub</a>, with the fight, your role and the strategy. <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/CONTRIBUTING.md">Here is how to help</a> with fights that aren’t in yet.</p></details>
+</section>
+</main>
+
+<footer class="band">
+  <p>FluffySim is made by Kathy Auteberry and contributors. It builds on <a href="https://github.com/anomek/AnoMech">AnoMech by Anomek and contributors</a>, with work from <a href="https://github.com/Evernow/AnoMech">Evernow’s fork</a> and <a href="https://github.com/Asunnya/AsuMech">AsuMech</a>.</p>
+  <p>Its <a href="https://github.com/KathyAuteberry/FluffySim">source code</a> is open under the <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a> licence. See also the <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+  <p>An independent community project, not affiliated with Square Enix. FINAL FANTASY XIV and its game assets belong to their respective owners. This page has no trackers and loads nothing from other sites.</p>
+</footer>
+<script>
+{
+  // Only a convenience: the address can be selected and copied without it.
+  const button = document.getElementById('copy');
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
+      .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
+  }
+}
+</script>
+</body>
+</html>
