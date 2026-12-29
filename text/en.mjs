@@ -9,7 +9,7 @@ export default {
     'Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.',
   skip: 'Skip to the page',
 
-  nav: { label: 'On this page', play: 'Ways to play', fights: 'Fights', install: 'Install', friends: 'With friends' },
+  nav: { label: 'On this page', languages: 'Language', play: 'Ways to play', fights: 'Fights', install: 'Install', friends: 'With friends' },
 
   hero: {
     title: 'Practise FFXIV ultimates, alone or with friends',
@@ -19,7 +19,7 @@ export default {
   },
   arena: {
     pick: 'Your seat',
-    note: 'You take one seat, bots play the other seven.',
+    note: 'You take one seat, bots play the other seven. Don’t worry, they’ve read the guide.',
     picture: 'Drawing of an arena from above: a boss in the middle and eight players on their spread spots around it.',
     you: 'You',
   },
@@ -31,6 +31,7 @@ export default {
       where: 'Inside the game, with everything FluffySim has',
       points: [
         'Seven ultimates',
+        'Seven bots who never ask for a bio break, a repair or a strategy change',
         'You play your own character, in the real arenas',
         'You keep your own HUD, your settings and your other plugins',
         'Runs in an inn room, or from the title screen without logging in',
@@ -43,6 +44,7 @@ export default {
       where: 'In your browser, with no plugin to install',
       soon: 'Coming soon',
       points: [
+        'Nothing to install in the game, so nothing to explain to Yoshi-P',
         'Starts with two ultimates: Futures Rewritten and Dancing Mad',
         'The mechanics and the bots work as they do in the plugin',
         'Needs a computer with your own copy of FFXIV installed',
@@ -58,7 +60,7 @@ export default {
     steps: [
       ['Watch it', 'Choose <b>JESUS TAKE THE WHEEL</b>. A bot plays your role and the camera follows it, so you can see where you will have to be.'],
       ['Be guided through it', 'Choose <b>Learn</b>. You move yourself, while a ring on the ground shows where to go, an arrow shows the way and a panel says what to do. Many mechanics have it, but not all.'],
-      ['Practise it', 'Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready.'],
+      ['Practise it', 'Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready. Nobody sighs on voice chat.'],
       ['Bring your friends', 'Choose <b>Multiplayer</b>. Up to seven friends join with a code, and bots play the seats nobody takes.'],
     ],
     moreTitle: 'More settings, for later',
@@ -66,7 +68,7 @@ export default {
       ['God Mode', 'Mistakes that would kill you don’t end the run, unless the whole party would be down.'],
       ['Pause', 'Freeze the run and look at where everyone stands.'],
       ['Easy and Hard bots', 'Changes how the bots move, not the strategy.'],
-      ['Hide the party', 'Practise reading your own cues without watching the others.'],
+      ['Hide the party', 'For when it dawns on you that you’ve been following a bot instead of thinking for yourself.'],
       ['Pick your assignment', 'In some fights you can ask for a certain debuff, marker or job in the strategy.'],
       ['Slow motion', 'Learn Mode can slow the fight to half speed around the moments you have to move.'],
     ],

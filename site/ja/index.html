@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FluffySim：FF14の絶コンテンツを練習できるシミュレーター</title>
+<meta name="description" content="ファイナルファンタジーXIVの絶コンテンツのギミックを、ひとりでもフレンドとでも練習できます。空いた枠はボットが担当。Dalamud プラグインで、ブラウザ版も近日公開です。">
+<meta property="og:title" content="FluffySim：FF14の絶コンテンツを練習できるシミュレーター">
+<meta property="og:description" content="ファイナルファンタジーXIVの絶コンテンツのギミックを、ひとりでもフレンドとでも練習できます。空いた枠はボットが担当。Dalamud プラグインで、ブラウザ版も近日公開です。">
+<link rel="alternate" hreflang="ja" href="https://www.fluffysim.net/ja/">
+<link rel="alternate" hreflang="cs" href="https://www.fluffysim.net/cs/">
+<link rel="alternate" hreflang="en" href="https://www.fluffysim.net/">
+<link rel="alternate" hreflang="x-default" href="https://www.fluffysim.net/">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="band">
+  <a class="brand" href="#main"><img src="../icon.png" alt="" width="40" height="40">FluffySim</a>
+  <nav aria-label="ページ内メニュー">
+    <a href="#play">遊び方</a><a href="#fights">対応コンテンツ</a><a href="#install">導入方法</a><a href="#friends">フレンドと練習</a>
+  </nav>
+  <nav class="languages" aria-label="言語">
+    <a href="../ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../cs/" lang="cs" hreflang="cs">Čeština</a><a href=".././" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero band">
+  <div>
+    <img src="../fluffysim.webp" alt="" width="320" height="320">
+    <h1>絶の練習を、<wbr>ひとりでも<wbr>フレンドとでも</h1>
+    <p>FluffySim は、FF14の絶コンテンツを練習するためのシミュレーターです。ギミックをひとつ選び、自分のロールで好きなだけ繰り返せます。フレンドで埋まらない枠は、すべてボットが担当します。</p>
+    <div class="actions"><a class="button" href="#install">プラグインを導入する</a><a class="button second" href="#web">ブラウザ版は近日公開</a></div>
+  </div>
+  <form class="arena" autocomplete="off">
+    <svg viewBox="0 0 600 600" role="img" aria-label="フィールドを上から見た図。中央にボスがいて、8人のプレイヤーがその周りの散開位置に立っています。">
+      <defs>
+        <radialGradient id="floor"><stop offset="0" stop-color="#3f58d6"/><stop offset="1" stop-color="#20246f"/></radialGradient>
+        <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker>
+      </defs>
+      <circle cx="300" cy="300" r="296" class="rim"/>
+      <circle cx="300" cy="300" r="284" fill="url(#floor)"/>
+      <g class="lines"><circle cx="300" cy="300" r="236"/><circle cx="300" cy="300" r="140"/><path d="M300 64V536M64 300H536M133 133 467 467M467 133 133 467"/></g>
+      <text class="mark mark-a" x="300" y="47">A</text><text class="mark mark-b" x="485" y="124">2</text><text class="mark mark-b" x="562" y="309">B</text><text class="mark mark-c" x="485" y="494">3</text><text class="mark mark-c" x="300" y="571">C</text><text class="mark mark-d" x="115" y="494">4</text><text class="mark mark-d" x="38" y="309">D</text><text class="mark mark-a" x="115" y="124">1</text>
+      <circle class="danger" cx="300" cy="300" r="106"/>
+      <g class="boss" transform="translate(300 300)"><path class="horn" d="M-30-18C-66-26-66-62-46-78-46-54-34-46-14-42ZM30-18C66-26 66-62 46-78 46-54 34-46 14-42Z"/><path d="M0-50C34-50 46-24 40 4 36 28 18 44 0 58-18 44-36 28-40 4-46-24-34-50 0-50Z"/><path class="eye" d="M-28-8-8 4-12 14Q-28 10-28-8ZM28-8 8 4 12 14Q28 10 28-8Z"/></g>
+      <g class="seat tank" id="seat-MT">
+        <circle class="spread" cx="300" cy="112" r="50"/>
+        <g class="guide"><path d="M300 212L300 160" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="112" r="45"/><circle class="timer" cx="300" cy="112" r="45" pathLength="100" transform="rotate(-90 300 112)"/></g>
+        <g class="walk" style="--dx:0px;--dy:126px"><g transform="translate(300 112)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">MT</text></g></g>
+        <text class="you" x="300" y="180">あなた</text>
+      </g>
+      <g class="seat tank" id="seat-ST">
+        <circle class="spread" cx="300" cy="488" r="50"/>
+        <g class="guide"><path d="M300 388L300 440" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="488" r="45"/><circle class="timer" cx="300" cy="488" r="45" pathLength="100" transform="rotate(-90 300 488)"/></g>
+        <g class="walk" style="--dx:0px;--dy:-126px"><g transform="translate(300 488)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">ST</text></g></g>
+        <text class="you" x="300" y="556">あなた</text>
+      </g>
+      <g class="seat healer" id="seat-H1">
+        <circle class="spread" cx="112" cy="300" r="50"/>
+        <g class="guide"><path d="M212 300L160 300" marker-end="url(#tip)"/><circle class="goal" cx="112" cy="300" r="45"/><circle class="timer" cx="112" cy="300" r="45" pathLength="100" transform="rotate(-90 112 300)"/></g>
+        <g class="walk" style="--dx:126px;--dy:0px"><g transform="translate(112 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H1</text></g></g>
+        <text class="you" x="112" y="368">あなた</text>
+      </g>
+      <g class="seat healer" id="seat-H2">
+        <circle class="spread" cx="488" cy="300" r="50"/>
+        <g class="guide"><path d="M388 300L440 300" marker-end="url(#tip)"/><circle class="goal" cx="488" cy="300" r="45"/><circle class="timer" cx="488" cy="300" r="45" pathLength="100" transform="rotate(-90 488 300)"/></g>
+        <g class="walk" style="--dx:-126px;--dy:0px"><g transform="translate(488 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H2</text></g></g>
+        <text class="you" x="488" y="368">あなた</text>
+      </g>
+      <g class="seat dps" id="seat-D1">
+        <circle class="spread" cx="167" cy="433" r="50"/>
+        <g class="guide"><path d="M238 362L201 399" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="433" r="45"/><circle class="timer" cx="167" cy="433" r="45" pathLength="100" transform="rotate(-90 167 433)"/></g>
+        <g class="walk" style="--dx:89px;--dy:-89px"><g transform="translate(167 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D1</text></g></g>
+        <text class="you" x="167" y="501">あなた</text>
+      </g>
+      <g class="seat dps" id="seat-D2">
+        <circle class="spread" cx="433" cy="433" r="50"/>
+        <g class="guide"><path d="M362 362L399 399" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="433" r="45"/><circle class="timer" cx="433" cy="433" r="45" pathLength="100" transform="rotate(-90 433 433)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:-89px"><g transform="translate(433 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D2</text></g></g>
+        <text class="you" x="433" y="501">あなた</text>
+      </g>
+      <g class="seat dps" id="seat-D3">
+        <circle class="spread" cx="167" cy="167" r="50"/>
+        <g class="guide"><path d="M238 238L201 201" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="167" r="45"/><circle class="timer" cx="167" cy="167" r="45" pathLength="100" transform="rotate(-90 167 167)"/></g>
+        <g class="walk" style="--dx:89px;--dy:89px"><g transform="translate(167 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D3</text></g></g>
+        <text class="you" x="167" y="235">あなた</text>
+      </g>
+      <g class="seat dps" id="seat-D4">
+        <circle class="spread" cx="433" cy="167" r="50"/>
+        <g class="guide"><path d="M362 238L399 201" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="167" r="45"/><circle class="timer" cx="433" cy="167" r="45" pathLength="100" transform="rotate(-90 433 167)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:89px"><g transform="translate(433 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D4</text></g></g>
+        <text class="you" x="433" y="235">あなた</text>
+      </g>
+    </svg>
+    <fieldset>
+      <legend>自分の枠</legend>
+      <label class="tank"><input type="radio" name="seat" value="MT"><span>MT</span></label><label class="tank"><input type="radio" name="seat" value="ST"><span>ST</span></label><label class="healer"><input type="radio" name="seat" value="H1"><span>H1</span></label><label class="healer"><input type="radio" name="seat" value="H2"><span>H2</span></label><label class="dps"><input type="radio" name="seat" value="D1"><span>D1</span></label><label class="dps"><input type="radio" name="seat" value="D2"><span>D2</span></label><label class="dps"><input type="radio" name="seat" value="D3" checked><span>D3</span></label><label class="dps"><input type="radio" name="seat" value="D4"><span>D4</span></label>
+    </fieldset>
+    <p>1枠を自分が、残りの7枠をボットが担当します。ご安心ください、ボットは予習済みです。</p>
+  </form>
+</section>
+
+<section class="band" id="play">
+  <h2>選べる2つの遊び方</h2>
+  <div class="ways">
+    <article>
+      <h3>プラグイン版</h3>
+      <p>ゲーム内で動き、FluffySim のすべての機能が使えます</p>
+      <ul><li>7つの絶コンテンツに対応</li><li>トイレ休憩も、修理も、攻略法の変更も言い出さない7体のボット</li><li>自分のキャラクターで、本物のフィールドに立って練習できます</li><li>HUDも設定もほかのプラグインも、いつものまま</li><li>宿屋の個室から、またはログインせずにタイトル画面から始められます</li><li>Dalamud を有効にした XIVLauncher が必要です</li></ul>
+      <a class="button" href="#install">導入方法を見る</a>
+    </article>
+    <article class="web" id="web">
+      <h3>FluffySim Web</h3>
+      <p>ブラウザで動き、プラグインの導入はいりません</p>
+      <p class="soon">近日公開</p>
+      <ul><li>ゲームには何も入れないので、吉田Pに言い訳する必要もありません</li><li>最初は絶もうひとつの未来（絶エデン）と絶妖星乱舞の2つに対応</li><li>ギミックもボットも、プラグイン版と同じように動きます</li><li>FF14をインストール済みのパソコンが必要です</li><li>ゲームのファイルはブラウザの中で読み込むだけで、アップロードはしません</li></ul>
+      <a class="button second" href="#web-files">ゲームが必要な理由</a>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="learn">
+  <h2>ギミックを覚える<wbr>4つのステップ</h2>
+  <p class="lead">FluffySim にはボタンがたくさんありますが、初日に知っておきたいのはこの4つです。</p>
+  <ol class="steps"><li><h3>まずは見る</h3><p><b>JESUS TAKE THE WHEEL</b> を選びます。ボットが自分のロールを動かし、カメラがそれを追うので、どこに立てばいいのかを見て確認できます。</p></li><li><h3>ガイドつきで動く</h3><p><b>Learn</b> を選びます。自分で動きながら、行き先は地面のリング、進む方向は矢印、やることはパネルで確認できます。多くのギミックで使えますが、すべてではありません。</p></li><li><h3>練習する</h3><p><b>Practice</b> を選びます。ガイドはなく、担当もたいてい毎回変わります。<b>Restart</b> を押せば、リキャストが戻った状態でギミックの最初からやり直せます。ボイスチャットでため息をつく人もいません。</p></li><li><h3>フレンドを呼ぶ</h3><p><b>Multiplayer</b> を選びます。フレンドは最大7人までコードで参加でき、空いた枠はボットが担当します。</p></li></ol>
+  
+  <details><summary>慣れてきたら使いたい設定</summary><dl><div><dt>God Mode</dt><dd>本来なら戦闘不能になるミスをしても、練習が続きます。ただし、パーティが全滅するはずの場合は終了します。</dd></div><div><dt>Pause</dt><dd>練習を一時停止して、全員の立ち位置を確認できます。</dd></div><div><dt>ボットの Easy と Hard</dt><dd>変わるのはボットの動き方で、攻略法は同じです。</dd></div><div><dt>パーティを非表示</dt><dd>自分で考えず、ボットについて行っていただけだと気づき始めたときに。</dd></div><div><dt>担当を指定</dt><dd>コンテンツによっては、デバフやマーカー、攻略法での役割を指定できます。</dd></div><div><dt>スローモーション</dt><dd>Learn Mode では、動く必要がある場面の前後を半分の速度まで遅くできます。</dd></div></dl></details>
+</section>
+
+<section class="band" id="fights">
+  <h2>対応コンテンツ</h2>
+  <p class="lead">攻略法は、日本で使われているエレメンタルとマナのものです。コンテンツ名を開くと、すべてのギミックが見られます。</p>
+  <ul class="key"><li>印ひとつがギミックひとつです。</li><li><i class="s-v"></i><span><b>検証済み</b>: 実際のコンテンツの記録と照合済み</span></li><li><i class="s-p"></i><span><b>プレイ可能</b>: 完成し、テストプレイも済んでいますが、記録との照合はまだです</span></li><li><i class="s-a"></i><span><b>アルファ</b>: 最初から最後までプレイできますが、タイミングやボットの位置などの細部は変わる可能性があります</span></li><li><i class="s-n"></i><b>未対応</b></li></ul>
+  <div class="fights">
+    <details class="fight">
+      <summary><span class="name">絶もうひとつの未来 <small lang="en">Futures Rewritten</small><small>ブラウザ版の公開時から対応</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 / 12</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 / 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="1">P1 フェイトブレイカー</th><td>シンソイルセヴァー <small lang="en">Fall of Faith</small></td><td class="s s-v">検証済み</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P2 シヴァ・ミトロン</th><td>ダイアモンドダスト <small lang="en">Diamond Dust</small></td><td class="s s-v">検証済み</td><td class="s s-v">検証済み</td></tr><tr><td>鏡の国 <small lang="en">Mirror, Mirror</small></td><td class="s s-v">検証済み</td><td class="s s-v">検証済み</td></tr><tr><td>光の暴走 <small lang="en">Light Rampant</small></td><td class="s s-v">検証済み</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 闇の巫女</th><td>時間圧縮・絶 <small lang="en">Ultimate Relativity</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>アポカリプス <small lang="en">Apocalypse</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 ガイアとシヴァ</th><td>光と闇の竜詩 <small lang="en">Darklit Dragonsong</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>時間結晶 <small lang="en">Crystallize Time</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P5 パンドラ・ミトロン</th><td>光塵の剣 <small lang="en">Fulgent Blade</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>パラダイスリゲインド <small lang="en">Paradise Regained</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>星霊の剣 <small lang="en">Polarizing Strikes</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>パンドラの櫃（時間切れ） <small lang="en">Pandora’s Box (enrage)</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶妖星乱舞 <small lang="en">Dancing Mad</small><small>ブラウザ版の公開時から対応</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-v"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">4 / 15</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-p"></i><i class="s-p"></i><i class="s-p"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 / 15</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1</th><td>神々の像（1回目） <small lang="en">Graven Image 1</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>神々の像（2回目） <small lang="en">Graven Image 2</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>神々の像（3回目） <small lang="en">Graven Image 3</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2</th><td>ミッシング <small lang="en">Forsaken</small> <em>Learn Mode</em></td><td class="s s-n">未対応</td><td class="s s-v">検証済み</td></tr><tr><td>トライン <small lang="en">Trine</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3</th><td>バウル・オブ・アゴニー <small lang="en">Elements</small> <em>Learn Mode</em></td><td class="s s-n">未対応</td><td class="s s-p">プレイ可能</td></tr><tr><td>アルテマブラスター <small lang="en">Limit Cut</small> <em>Learn Mode</em></td><td class="s s-n">未対応</td><td class="s s-p">プレイ可能</td></tr><tr><td>ブラックホール <small lang="en">Black Hole</small> <em>Learn Mode</em></td><td class="s s-n">未対応</td><td class="s s-p">プレイ可能</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4</th><td>グランドクロス〜マジックアウト <small lang="en">Kefka Says</small> <em>Learn Mode</em></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P5</th><td>連続アルテマ <small lang="en">Ultima Repeater</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr><tr><td>フラッド <small lang="en">Flood</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr><tr><td>狂気のオーケストラ <small lang="en">Maddening Orchestra</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr><tr><td>スリースターズ <small lang="en">Celestriad</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr><tr><td>混沌の終末（エクサフレア） <small lang="en">Exaflares</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr><tr><td>ミッシングとミッシング・ゼロ <small lang="en">Forsaken and Forsaken Null</small></td><td class="s s-n">未対応</td><td class="s s-a">アルファ</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶オメガ検証戦 <small lang="en">The Omega Protocol</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">12 / 17</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"></span><span class="count">未対応</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 オメガ</th><td>サークルプログラム <small lang="en">Program Loop</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>パントクラトル <small lang="en">Pantokrator</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2 オメガM/F</th><td>連携プログラムPT <small lang="en">Party Synergy</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>連携プログラムLB <small lang="en">Limitless Synergy</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3 ファイナルオメガ</th><td>コロッサスブロー <small lang="en">Transition</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>ハロー・ワールド <small lang="en">Hello, World</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>検知式波動砲 <small lang="en">Oversampled Wave Cannon</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 ブルースクリーン</th><td>ブルースクリーン <small lang="en">Blue Screen</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P5 コード：デュナミス</th><td>デルタ <small lang="en">Delta</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>シグマ <small lang="en">Sigma</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>オメガ <small lang="en">Omega</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 アルファオメガ</th><td>コスモメモリー <small lang="en">Cosmo Memory</small></td><td class="s s-n">未対応</td><td class="s s-n">未対応</td></tr><tr><td>コスモアローとコスモダイブ <small lang="en">Cosmo Arrow and Cosmo Dive</small></td><td class="s s-n">未対応</td><td class="s s-n">未対応</td></tr><tr><td>波動砲：リミッターカットと波動砲 <small lang="en">Unlimited Wave Cannon and Wave Cannon</small></td><td class="s s-n">未対応</td><td class="s s-n">未対応</td></tr><tr><td>コスモアローと波動砲 <small lang="en">Cosmo Arrow and Wave Cannon</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>コスモメテオ <small lang="en">Cosmo Meteor</small></td><td class="s s-n">未対応</td><td class="s s-n">未対応</td></tr><tr><td>マジックナンバー <small lang="en">Magic Number</small></td><td class="s s-n">未対応</td><td class="s s-n">未対応</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶竜詩戦争 <small lang="en">Dragonsong’s Reprise</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i></span><span class="count">23 / 23</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"></span><span class="count">未対応</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 アデルフェル・グリノー・シャリベル</th><td>ハイパーディメンション <small lang="en">Hyperdimensional Slash</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>プレステ <small lang="en">Playstation</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>ピュア・オブ・ハート <small lang="en">Pure of Heart</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 騎神トールダン</th><td>蒼天の陣：雷槍（前半） <small lang="en">Strength of the Ward, part 1</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>蒼天の陣：雷槍（後半） <small lang="en">Strength of the Ward, part 2</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>蒼天の陣：聖杖（前半）セイクリッドカット <small lang="en">Sanctity of the Ward, part 1: Sacred Severs</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>蒼天の陣：聖杖（後半）隕石 <small lang="en">Sanctity of the Ward, part 2: Meteors</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 ニーズヘッグ</th><td>堕天のドラゴンダイブ <small lang="en">Dive from Grace</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>ゲイルスコグルと4塔 <small lang="en">Geirskogul towers</small> <em>Learn Mode</em></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 邪眼</th><td>邪竜の右眼・左眼 <small lang="en">Eyes</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>オルシュファン救出 <small lang="en">Saving Haurchefant</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P5 偽典トールダン</th><td>至天の陣：風槍 <small lang="en">Wrath of the Heavens</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>至天の陣：死刻 <small lang="en">Death of the Heavens</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 二天竜</th><td>竜の息吹（1回目） <small lang="en">Wyrmsbreath 1</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>アク・アファーとホーリーウィング（1回目） <small lang="en">Akh Afah and Hallowed Wings 1</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>邪念の炎 <small lang="en">Wroth Flames</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>アク・アファーとホーリーウィング（2回目） <small lang="en">Akh Afah and Hallowed Wings 2</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>竜の息吹（2回目） <small lang="en">Wyrmsbreath 2</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>カータライズ <small lang="en">Cauterize</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P7 騎竜神トールダン</th><td>騎竜剣エクサフレア <small lang="en">Exaflare’s Edge</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>騎竜剣アク・モーン <small lang="en">Akh Morn’s Edge</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>騎竜剣ギガフレア <small lang="en">Gigaflare’s Edge</small></td><td class="s s-v">検証済み</td><td class="s s-n">未対応</td></tr><tr><td>騎竜剣モーン・アファー <small lang="en">Morn Afah’s Edge</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶アレキサンダー討滅戦 <small lang="en">The Epic of Alexander</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 / 12</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 / 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 リビングリキッド</th><td>ヤークトドール <small lang="en">Jagd Dolls</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>プロティアンウェイブ <small lang="en">Protean Waves</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">中間フェーズ1</th><td>リミッターカット <small lang="en">Limit Cut</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 ブルートジャスティス＆クルーズチェイサー</th><td>ナイサイと水・雷 <small lang="en">Nisi, water and lightning</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">中間フェーズ2</th><td>時間停止 <small lang="en">Temporal Stasis</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 アレキサンダー・プライム</th><td>時空潜行のマーチ <small lang="en">Inception Formation</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>次元断絶のマーチ <small lang="en">Wormhole Formation</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="5">P4 パーフェクト・アレキサンダー</th><td>確定判決 <small lang="en">Forced March (Final Word)</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>未来確定α <small lang="en">Fate Calibration α</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>未来確定β <small lang="en">Fate Calibration β</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>聖なる大審判 <small lang="en">Exatrines</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr><tr><td>時の牢獄 <small lang="en">Temporal Prison</small></td><td class="s s-a">アルファ</td><td class="s s-v">検証済み</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶アルテマウェポン破壊作戦 <small lang="en">The Weapon’s Refrain</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">11 / 11</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"></span><span class="count">未対応</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 ガルーダ</th><td>ウィンドブレード（開幕から） <small lang="en">Friction (from the pull)</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>ガルーダ中盤 <small lang="en">Midruda</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>ガルーダの覚醒 <small lang="en">Waking Garuda</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">中間フェーズ1</th><td>イフリートの突進 <small lang="en">Ifrit Dash</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 イフリート</th><td>炎獄の楔とクリムゾンサイクロン（2回とも） <small lang="en">Infernal Nails and both Crimson Cyclones</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 タイタン</th><td>タイタンの覚醒 <small lang="en">Waking Titan</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>覚醒後のタイタン <small lang="en">Woken Titan and Mario Kart</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P4 アルテマウェポン</th><td>追撃の究極幻想 <small lang="en">Ultimate Predation</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>爆撃の究極幻想 <small lang="en">Ultimate Annihilation</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>乱撃の究極幻想 <small lang="en">Ultimate Suppression</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>3蛮神フェーズ <small lang="en">Primal Roulette</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">絶バハムート討滅戦 <small lang="en">The Unending Coil of Bahamut</small></span><span class="tracks"><span class="track"><b>エレメンタル</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 / 15</span></span><span class="track"><b>マナ</b><span class="pips" aria-hidden="true"></span><span class="count">未対応</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">フェーズ</th><th scope="col">ギミック</th><th scope="col">エレメンタル</th><th scope="col">マナ</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 ツインタニア</th><td>ツイスターとファイアボール <small lang="en">Twisters and Fireball</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>ヘルリキッドと魔力錬成 <small lang="en">Liquid Hell and Hatch</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>天地崩壊 <small lang="en">Heavensfall</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 ネール・デウス・ダーナス</th><td>セリフ <small lang="en">Quotes</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>龍神の加護 <small lang="en">Bahamut’s Favor</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>カータライズ <small lang="en">Divebombs</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>第七霊災 <small lang="en">Seventh Umbral Era</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P3 バハムート・プライム</th><td>進軍の三重奏 <small lang="en">Quickmarch Trio</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>黒炎の三重奏 <small lang="en">Blackfire Trio</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>厄災の三重奏 <small lang="en">Fellruin Trio</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>天地の三重奏 <small lang="en">Heavensfall Trio</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>連撃の三重奏 <small lang="en">Tenstrike Trio</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr><tr><td>群竜の八重奏 <small lang="en">Grand Octet</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 2体フェーズ</th><td>ツインタニアとネール <small lang="en">Twintania and Nael</small> <em>Learn Mode</em></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P5 金バハムート</th><td>エクサフレア、アク・モーン、モーン・アファー <small lang="en">Exaflares, Akh Morn and Morn Afah</small></td><td class="s s-a">アルファ</td><td class="s s-n">未対応</td></tr></tbody></table></div>
+    </details>
+  </div>
+  <p>AnoMech のシナリオもメニューにあり、その一部は北米や欧州の攻略法です。 <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/ja/SUPPORTED-ENCOUNTERS.md">すべての一覧を見る</a></p>
+</section>
+
+<section class="band tint" id="install">
+  <h2>プラグインの導入方法</h2>
+  <p class="lead">Dalamud を有効にした <a href="https://goatcorp.github.io/">XIVLauncher</a> が必要です。AnoMech を使っている場合は、先に無効にしてください。この2つは絶対に同時に動かさないでください。</p>
+  <div class="split">
+    <ol class="numbered"><li>XIVLauncher からゲームを起動し、チャット欄に <code>/xlsettings</code> と入力します。</li><li><b>Experimental</b> を開き、<b>Custom Plugin Repositories</b> を探します。次のアドレスを追加し、有効になっていることを確認して保存します。<div class="address"><code id="repo">https://raw.githubusercontent.com/KathyAuteberry/plogons/refs/heads/master/mostly-harmless.json</code><button type="button" id="copy" data-done="コピーしました" hidden>コピー</button></div></li><li><code>/xlplugins</code> と入力し、<b>FluffySim</b> を検索して <b>Install</b> を押します。</li><li>宿屋の個室に入り、<code>/fluffysim</code> と入力します。コンテンツ、自分のロール、攻略法を選んで <b>Start</b> を押します。</li></ol>
+    
+  </div>
+  <p class="notice">終わるときは <b>Return to inn</b> か <b>Leave</b> を押し、宿屋に戻るまで待ってください。ウィンドウを閉じるだけでは終了しません。</p>
+  <p><a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/ja/README.md">詳しいガイドを読む</a></p>
+</section>
+
+<section class="band" id="friends">
+  <h2>フレンドと練習する</h2>
+  <p class="lead">サーバーの準備はいりません。全員が同じバージョンのプラグインを入れて、宿屋の個室にいれば始められます。</p>
+  <ol class="steps three"><li><h3>ホストする</h3><p>1人が <code>/fluffysim</code> を開いて <b>Multiplayer</b> を選び、<b>Host</b> を押して、表示されたコードをほかの人に送ります。</p></li><li><h3>参加する</h3><p>ほかの人は <b>Multiplayer</b> を選び、コードを入力して <b>Join</b> を押します。</p></li><li><h3>始める</h3><p>ホストがコンテンツと攻略法を選びます。空いた枠はボットが担当し、次の挑戦もそのまま同じメンバーで続けられます。</p></li></ol>
+  <p>マルチプレイは新しい機能で、まだ対応していないコンテンツもあります（グレー表示になります）。Pause、Learn Mode、JESUS TAKE THE WHEEL はひとりで練習するときだけ使えます。サーバーは日本にあります。 <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/AnoMech.Relay.Host/README.md">自分でサーバーを立てる</a></p>
+</section>
+
+<section class="band tint" id="questions">
+  <h2>よくある質問</h2>
+  <details id="web-files" open><summary>ブラウザ版に、自分のゲームが必要なのはなぜ？</summary><p>フィールド、ボス、エフェクト、音楽はスクウェア・エニックスのものなので、FluffySim Web には含まれていません。自分のFF14のフォルダーを選ぶと、そのコンテンツに必要なファイルをページが読み込みます。読み込んだファイルはブラウザの中に保存されるので、次からは早く始められます。ゲームのデータがアップロードされることは一切ありません。Chrome などのブラウザでは、フォルダーを「アップロード」するかどうか聞かれることがありますが、これはページに読み込みを許可するという意味の、ブラウザ側の表現です。</p></details>
+  <details id="web-needs"><summary>ブラウザ版はどんな環境で動く？</summary><p>FF14をインストール済みのパソコンで動きます。スマートフォンやタブレットには、読み込むゲームのフォルダーがありません。最初のコンテンツの準備には、高速なパソコンで約3分かかり、約350 MBの空き容量を使います。これとは別に、初回だけ100 MB強のダウンロードがあります。今のところ、動作を試したのは Chrome や Edge と同じ Chromium 系のブラウザだけです。</p></details>
+  <details id="server"><summary>プラグインはFF14のサーバーに何か送信する？</summary><p>戦闘は自分のパソコンの中で動きます。FluffySim は、シミュレーションの内容がゲームのサーバーに届かないように作られています。ただし、これは保護のための仕組みで、使ってもリスクがまったくないと約束するものではありません。シミュレーション中は、パーティの変更やレディチェックなど、通常のオンラインの動きの一部が、退出するまで表示されないことがあります。</p></details>
+  <details id="real"><summary>本物とまったく同じ？</summary><p>すべてが同じではありません。「検証済み」のギミックは、タイミング、位置、担当の割り当てを実際のコンテンツの記録と照合しています。ダメージやタイミングの一部はまだおおよそのもので、使えるアクションもギミックに関係するものだけです。スキル回し全体の練習はできません。</p></details>
+  <details id="offline"><summary>ログインせずに練習できる？</summary><p>できます。プラグインを読み込んだ状態でタイトル画面までログアウトし、10秒待ってから <b>FluffySim offline mode</b> を選びます。初めて使う前にキャラクター設定をバックアップし、<a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/ja/README.md#タイトル画面からのオフライン練習">オフラインモードの仕組み</a>を読んでおいてください。</p></details>
+  <details id="anomech"><summary>AnoMech を使っています。乗り換えられる？</summary><p>できます。FluffySim を導入する前に AnoMech を無効にしてください。設定は初回起動時に引き継がれます。詳しくは<a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/ja/INSTALLATION.md#anomech-からの移行">移行の手順</a>をご覧ください。</p></details>
+  <details id="help"><summary>不具合を見つけたとき、コンテンツが足りないときは？</summary><p><a href="https://github.com/KathyAuteberry/FluffySim/issues">GitHub</a> で、コンテンツ、自分のロール、攻略法を添えて報告してください。まだ対応していないコンテンツについては、<a href="https://github.com/KathyAuteberry/FluffySim/blob/master/CONTRIBUTING.ja.md">協力の方法</a>をご覧ください。</p></details>
+</section>
+</main>
+
+<footer class="band">
+  <p>FluffySim は Kathy Auteberry と協力者が制作しています。<a href="https://github.com/anomek/AnoMech">Anomek と協力者による AnoMech</a> を土台に、<a href="https://github.com/Evernow/AnoMech">Evernow のフォーク</a>と <a href="https://github.com/Asunnya/AsuMech">AsuMech</a> の成果を取り入れています。</p>
+  <p><a href="https://github.com/KathyAuteberry/FluffySim">ソースコード</a>は <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a> ライセンスで公開しています。<a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">第三者の著作物に関する表示</a>もご覧ください。</p>
+  <p>スクウェア・エニックスとは関係のない、独立したコミュニティのプロジェクトです。FINAL FANTASY XIV とそのゲーム素材の権利は、それぞれの権利者に帰属します。 このページはトラッカーを使わず、ほかのサイトから何も読み込みません。</p>
+</footer>
+<script>
+for (const link of document.querySelectorAll('.languages a')) {
+  link.onclick = () => {
+    try { localStorage.setItem('language', link.hreflang); } catch {}
+    link.hash = location.hash;
+  };
+}
+{
+  // Only a convenience: the address can be selected and copied without it.
+  const button = document.getElementById('copy');
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
+      .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
+  }
+}
+</script>
+</body>
+</html>

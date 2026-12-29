@@ -4,10 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>
+{
+  const others = ["ja","cs"];
+  let chosen = null;
+  try { chosen = localStorage.getItem('language'); } catch {}
+  const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (!chosen && !document.referrer.startsWith(location.origin + '/'))
+    chosen = navigator.languages.map((l) => l.toLowerCase().split('-')[0]).find((l) => l === 'en' || others.includes(l));
+  if (others.includes(chosen) && !cameBack) {
+    document.documentElement.style.display = 'none';
+    location.replace(chosen + '/' + location.search + location.hash);
+  }
+}
+</script>
 <title>FluffySim: practise FFXIV ultimates</title>
 <meta name="description" content="Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.">
 <meta property="og:title" content="FluffySim: practise FFXIV ultimates">
 <meta property="og:description" content="Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.">
+<link rel="alternate" hreflang="ja" href="https://www.fluffysim.net/ja/">
+<link rel="alternate" hreflang="cs" href="https://www.fluffysim.net/cs/">
+<link rel="alternate" hreflang="en" href="https://www.fluffysim.net/">
+<link rel="alternate" hreflang="x-default" href="https://www.fluffysim.net/">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,7 +35,9 @@
   <a class="brand" href="#main"><img src="icon.png" alt="" width="40" height="40">FluffySim</a>
   <nav aria-label="On this page">
     <a href="#play">Ways to play</a><a href="#fights">Fights</a><a href="#install">Install</a><a href="#friends">With friends</a>
-    
+  </nav>
+  <nav class="languages" aria-label="Language">
+    <a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="cs/" lang="cs" hreflang="cs">Čeština</a><a href="./" lang="en" hreflang="en" aria-current="true">English</a>
   </nav>
 </header>
 <main id="main">
@@ -93,7 +113,7 @@
       <legend>Your seat</legend>
       <label class="tank"><input type="radio" name="seat" value="MT"><span>MT</span></label><label class="tank"><input type="radio" name="seat" value="ST"><span>ST</span></label><label class="healer"><input type="radio" name="seat" value="H1"><span>H1</span></label><label class="healer"><input type="radio" name="seat" value="H2"><span>H2</span></label><label class="dps"><input type="radio" name="seat" value="D1"><span>D1</span></label><label class="dps"><input type="radio" name="seat" value="D2"><span>D2</span></label><label class="dps"><input type="radio" name="seat" value="D3" checked><span>D3</span></label><label class="dps"><input type="radio" name="seat" value="D4"><span>D4</span></label>
     </fieldset>
-    <p>You take one seat, bots play the other seven.</p>
+    <p>You take one seat, bots play the other seven. Don’t worry, they’ve read the guide.</p>
   </form>
 </section>
 
@@ -103,14 +123,14 @@
     <article>
       <h3>The plugin</h3>
       <p>Inside the game, with everything FluffySim has</p>
-      <ul><li>Seven ultimates</li><li>You play your own character, in the real arenas</li><li>You keep your own HUD, your settings and your other plugins</li><li>Runs in an inn room, or from the title screen without logging in</li><li>Needs XIVLauncher with Dalamud</li></ul>
+      <ul><li>Seven ultimates</li><li>Seven bots who never ask for a bio break, a repair or a strategy change</li><li>You play your own character, in the real arenas</li><li>You keep your own HUD, your settings and your other plugins</li><li>Runs in an inn room, or from the title screen without logging in</li><li>Needs XIVLauncher with Dalamud</li></ul>
       <a class="button" href="#install">How to install it</a>
     </article>
     <article class="web" id="web">
       <h3>FluffySim Web</h3>
       <p>In your browser, with no plugin to install</p>
       <p class="soon">Coming soon</p>
-      <ul><li>Starts with two ultimates: Futures Rewritten and Dancing Mad</li><li>The mechanics and the bots work as they do in the plugin</li><li>Needs a computer with your own copy of FFXIV installed</li><li>Your game files are read in the browser and never uploaded</li></ul>
+      <ul><li>Nothing to install in the game, so nothing to explain to Yoshi-P</li><li>Starts with two ultimates: Futures Rewritten and Dancing Mad</li><li>The mechanics and the bots work as they do in the plugin</li><li>Needs a computer with your own copy of FFXIV installed</li><li>Your game files are read in the browser and never uploaded</li></ul>
       <a class="button second" href="#web-files">Why it needs your game</a>
     </article>
   </div>
@@ -119,9 +139,9 @@
 <section class="band tint" id="learn">
   <h2>Learn a mechanic in four steps</h2>
   <p class="lead">FluffySim has a lot of buttons. These are the four things worth knowing on your first day.</p>
-  <ol class="steps"><li><h3>Watch it</h3><p>Choose <b>JESUS TAKE THE WHEEL</b>. A bot plays your role and the camera follows it, so you can see where you will have to be.</p></li><li><h3>Be guided through it</h3><p>Choose <b>Learn</b>. You move yourself, while a ring on the ground shows where to go, an arrow shows the way and a panel says what to do. Many mechanics have it, but not all.</p></li><li><h3>Practise it</h3><p>Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready.</p></li><li><h3>Bring your friends</h3><p>Choose <b>Multiplayer</b>. Up to seven friends join with a code, and bots play the seats nobody takes.</p></li></ol>
+  <ol class="steps"><li><h3>Watch it</h3><p>Choose <b>JESUS TAKE THE WHEEL</b>. A bot plays your role and the camera follows it, so you can see where you will have to be.</p></li><li><h3>Be guided through it</h3><p>Choose <b>Learn</b>. You move yourself, while a ring on the ground shows where to go, an arrow shows the way and a panel says what to do. Many mechanics have it, but not all.</p></li><li><h3>Practise it</h3><p>Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready. Nobody sighs on voice chat.</p></li><li><h3>Bring your friends</h3><p>Choose <b>Multiplayer</b>. Up to seven friends join with a code, and bots play the seats nobody takes.</p></li></ol>
   
-  <details><summary>More settings, for later</summary><dl><div><dt>God Mode</dt><dd>Mistakes that would kill you don’t end the run, unless the whole party would be down.</dd></div><div><dt>Pause</dt><dd>Freeze the run and look at where everyone stands.</dd></div><div><dt>Easy and Hard bots</dt><dd>Changes how the bots move, not the strategy.</dd></div><div><dt>Hide the party</dt><dd>Practise reading your own cues without watching the others.</dd></div><div><dt>Pick your assignment</dt><dd>In some fights you can ask for a certain debuff, marker or job in the strategy.</dd></div><div><dt>Slow motion</dt><dd>Learn Mode can slow the fight to half speed around the moments you have to move.</dd></div></dl></details>
+  <details><summary>More settings, for later</summary><dl><div><dt>God Mode</dt><dd>Mistakes that would kill you don’t end the run, unless the whole party would be down.</dd></div><div><dt>Pause</dt><dd>Freeze the run and look at where everyone stands.</dd></div><div><dt>Easy and Hard bots</dt><dd>Changes how the bots move, not the strategy.</dd></div><div><dt>Hide the party</dt><dd>For when it dawns on you that you’ve been following a bot instead of thinking for yourself.</dd></div><div><dt>Pick your assignment</dt><dd>In some fights you can ask for a certain debuff, marker or job in the strategy.</dd></div><div><dt>Slow motion</dt><dd>Learn Mode can slow the fight to half speed around the moments you have to move.</dd></div></dl></details>
 </section>
 
 <section class="band" id="fights">
@@ -197,6 +217,12 @@
   <p>An independent community project, not affiliated with Square Enix. FINAL FANTASY XIV and its game assets belong to their respective owners. This page has no trackers and loads nothing from other sites.</p>
 </footer>
 <script>
+for (const link of document.querySelectorAll('.languages a')) {
+  link.onclick = () => {
+    try { localStorage.setItem('language', link.hreflang); } catch {}
+    link.hash = location.hash;
+  };
+}
 {
   // Only a convenience: the address can be selected and copied without it.
   const button = document.getElementById('copy');

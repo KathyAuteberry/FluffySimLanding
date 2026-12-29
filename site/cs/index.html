@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FluffySim: trénuj ultimate raidy z FFXIV</title>
+<meta name="description" content="Trénuj mechaniky ultimate raidů z FINAL FANTASY XIV sólo nebo s kamarády, zbytek party doplní boti. Plugin pro Dalamud a brzy i verze do prohlížeče.">
+<meta property="og:title" content="FluffySim: trénuj ultimate raidy z FFXIV">
+<meta property="og:description" content="Trénuj mechaniky ultimate raidů z FINAL FANTASY XIV sólo nebo s kamarády, zbytek party doplní boti. Plugin pro Dalamud a brzy i verze do prohlížeče.">
+<link rel="alternate" hreflang="ja" href="https://www.fluffysim.net/ja/">
+<link rel="alternate" hreflang="cs" href="https://www.fluffysim.net/cs/">
+<link rel="alternate" hreflang="en" href="https://www.fluffysim.net/">
+<link rel="alternate" hreflang="x-default" href="https://www.fluffysim.net/">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Přeskočit na obsah</a>
+<header class="band">
+  <a class="brand" href="#main"><img src="../icon.png" alt="" width="40" height="40">FluffySim</a>
+  <nav aria-label="Na této stránce">
+    <a href="#play">Jak hrát</a><a href="#fights">Fighty</a><a href="#install">Instalace</a><a href="#friends">S kamarády</a>
+  </nav>
+  <nav class="languages" aria-label="Jazyk">
+    <a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../cs/" lang="cs" hreflang="cs" aria-current="true">Čeština</a><a href=".././" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero band">
+  <div>
+    <img src="../fluffysim.webp" alt="" width="320" height="320">
+    <h1>Trénuj ultimate raidy z FFXIV, sólo nebo s kamarády</h1>
+    <p>FluffySim je tréninkový simulátor. Vyber si jednu mechaniku, vezmi si svou roli a opakuj ji, kolikrát chceš. Místa, která nezaplní kamarádi, obsadí boti.</p>
+    <div class="actions"><a class="button" href="#install">Nainstalovat plugin</a><a class="button second" href="#web">Verze do prohlížeče už brzy</a></div>
+  </div>
+  <form class="arena" autocomplete="off">
+    <svg viewBox="0 0 600 600" role="img" aria-label="Kresba arény shora: uprostřed boss a kolem něj osm hráčů na svých spread pozicích.">
+      <defs>
+        <radialGradient id="floor"><stop offset="0" stop-color="#3f58d6"/><stop offset="1" stop-color="#20246f"/></radialGradient>
+        <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 10 5 0 10Z"/></marker>
+      </defs>
+      <circle cx="300" cy="300" r="296" class="rim"/>
+      <circle cx="300" cy="300" r="284" fill="url(#floor)"/>
+      <g class="lines"><circle cx="300" cy="300" r="236"/><circle cx="300" cy="300" r="140"/><path d="M300 64V536M64 300H536M133 133 467 467M467 133 133 467"/></g>
+      <text class="mark mark-a" x="300" y="47">A</text><text class="mark mark-b" x="485" y="124">2</text><text class="mark mark-b" x="562" y="309">B</text><text class="mark mark-c" x="485" y="494">3</text><text class="mark mark-c" x="300" y="571">C</text><text class="mark mark-d" x="115" y="494">4</text><text class="mark mark-d" x="38" y="309">D</text><text class="mark mark-a" x="115" y="124">1</text>
+      <circle class="danger" cx="300" cy="300" r="106"/>
+      <g class="boss" transform="translate(300 300)"><path class="horn" d="M-30-18C-66-26-66-62-46-78-46-54-34-46-14-42ZM30-18C66-26 66-62 46-78 46-54 34-46 14-42Z"/><path d="M0-50C34-50 46-24 40 4 36 28 18 44 0 58-18 44-36 28-40 4-46-24-34-50 0-50Z"/><path class="eye" d="M-28-8-8 4-12 14Q-28 10-28-8ZM28-8 8 4 12 14Q28 10 28-8Z"/></g>
+      <g class="seat tank" id="seat-MT">
+        <circle class="spread" cx="300" cy="112" r="50"/>
+        <g class="guide"><path d="M300 212L300 160" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="112" r="45"/><circle class="timer" cx="300" cy="112" r="45" pathLength="100" transform="rotate(-90 300 112)"/></g>
+        <g class="walk" style="--dx:0px;--dy:126px"><g transform="translate(300 112)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">MT</text></g></g>
+        <text class="you" x="300" y="180">Ty</text>
+      </g>
+      <g class="seat tank" id="seat-ST">
+        <circle class="spread" cx="300" cy="488" r="50"/>
+        <g class="guide"><path d="M300 388L300 440" marker-end="url(#tip)"/><circle class="goal" cx="300" cy="488" r="45"/><circle class="timer" cx="300" cy="488" r="45" pathLength="100" transform="rotate(-90 300 488)"/></g>
+        <g class="walk" style="--dx:0px;--dy:-126px"><g transform="translate(300 488)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">ST</text></g></g>
+        <text class="you" x="300" y="556">Ty</text>
+      </g>
+      <g class="seat healer" id="seat-H1">
+        <circle class="spread" cx="112" cy="300" r="50"/>
+        <g class="guide"><path d="M212 300L160 300" marker-end="url(#tip)"/><circle class="goal" cx="112" cy="300" r="45"/><circle class="timer" cx="112" cy="300" r="45" pathLength="100" transform="rotate(-90 112 300)"/></g>
+        <g class="walk" style="--dx:126px;--dy:0px"><g transform="translate(112 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H1</text></g></g>
+        <text class="you" x="112" y="368">Ty</text>
+      </g>
+      <g class="seat healer" id="seat-H2">
+        <circle class="spread" cx="488" cy="300" r="50"/>
+        <g class="guide"><path d="M388 300L440 300" marker-end="url(#tip)"/><circle class="goal" cx="488" cy="300" r="45"/><circle class="timer" cx="488" cy="300" r="45" pathLength="100" transform="rotate(-90 488 300)"/></g>
+        <g class="walk" style="--dx:-126px;--dy:0px"><g transform="translate(488 300)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">H2</text></g></g>
+        <text class="you" x="488" y="368">Ty</text>
+      </g>
+      <g class="seat dps" id="seat-D1">
+        <circle class="spread" cx="167" cy="433" r="50"/>
+        <g class="guide"><path d="M238 362L201 399" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="433" r="45"/><circle class="timer" cx="167" cy="433" r="45" pathLength="100" transform="rotate(-90 167 433)"/></g>
+        <g class="walk" style="--dx:89px;--dy:-89px"><g transform="translate(167 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D1</text></g></g>
+        <text class="you" x="167" y="501">Ty</text>
+      </g>
+      <g class="seat dps" id="seat-D2">
+        <circle class="spread" cx="433" cy="433" r="50"/>
+        <g class="guide"><path d="M362 362L399 399" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="433" r="45"/><circle class="timer" cx="433" cy="433" r="45" pathLength="100" transform="rotate(-90 433 433)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:-89px"><g transform="translate(433 433)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D2</text></g></g>
+        <text class="you" x="433" y="501">Ty</text>
+      </g>
+      <g class="seat dps" id="seat-D3">
+        <circle class="spread" cx="167" cy="167" r="50"/>
+        <g class="guide"><path d="M238 238L201 201" marker-end="url(#tip)"/><circle class="goal" cx="167" cy="167" r="45"/><circle class="timer" cx="167" cy="167" r="45" pathLength="100" transform="rotate(-90 167 167)"/></g>
+        <g class="walk" style="--dx:89px;--dy:89px"><g transform="translate(167 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D3</text></g></g>
+        <text class="you" x="167" y="235">Ty</text>
+      </g>
+      <g class="seat dps" id="seat-D4">
+        <circle class="spread" cx="433" cy="167" r="50"/>
+        <g class="guide"><path d="M362 238L399 201" marker-end="url(#tip)"/><circle class="goal" cx="433" cy="167" r="45"/><circle class="timer" cx="433" cy="167" r="45" pathLength="100" transform="rotate(-90 433 167)"/></g>
+        <g class="walk" style="--dx:-89px;--dy:89px"><g transform="translate(433 167)"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">D4</text></g></g>
+        <text class="you" x="433" y="235">Ty</text>
+      </g>
+    </svg>
+    <fieldset>
+      <legend>Tvoje místo</legend>
+      <label class="tank"><input type="radio" name="seat" value="MT"><span>MT</span></label><label class="tank"><input type="radio" name="seat" value="ST"><span>ST</span></label><label class="healer"><input type="radio" name="seat" value="H1"><span>H1</span></label><label class="healer"><input type="radio" name="seat" value="H2"><span>H2</span></label><label class="dps"><input type="radio" name="seat" value="D1"><span>D1</span></label><label class="dps"><input type="radio" name="seat" value="D2"><span>D2</span></label><label class="dps"><input type="radio" name="seat" value="D3" checked><span>D3</span></label><label class="dps"><input type="radio" name="seat" value="D4"><span>D4</span></label>
+    </fieldset>
+    <p>Jedno místo je tvoje, zbylých sedm hrají boti. Neboj, guide mají přečtený.</p>
+  </form>
+</section>
+
+<section class="band" id="play">
+  <h2>Hrát můžeš dvěma způsoby</h2>
+  <div class="ways">
+    <article>
+      <h3>Plugin</h3>
+      <p>Přímo ve hře a se vším, co FluffySim umí</p>
+      <ul><li>Sedm ultimate raidů</li><li>Sedm botů, kteří nikdy nechtějí pauzu na záchod, repair ani změnu strategie</li><li>Hraješ za vlastní postavu ve skutečných arénách</li><li>HUD, nastavení i ostatní pluginy ti zůstanou</li><li>Běží v pokoji v hostinci (inn), nebo i z titulní obrazovky bez přihlášení</li><li>Potřebuješ XIVLauncher s Dalamudem</li></ul>
+      <a class="button" href="#install">Jak ho nainstalovat</a>
+    </article>
+    <article class="web" id="web">
+      <h3>FluffySim Web</h3>
+      <p>V prohlížeči, bez instalace pluginu</p>
+      <p class="soon">Už brzy</p>
+      <ul><li>Do hry se nic neinstaluje, takže Yoshi-P nemusíš nic vysvětlovat</li><li>Začne se dvěma ultimate raidy: Futures Rewritten a Dancing Mad</li><li>Mechaniky i boti fungují stejně jako v pluginu</li><li>Potřebuješ počítač, na kterém máš nainstalované vlastní FFXIV</li><li>Soubory hry se čtou jen v prohlížeči a nikam se nenahrávají</li></ul>
+      <a class="button second" href="#web-files">Proč potřebuje tvoji hru</a>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="learn">
+  <h2>Nauč se mechaniku ve čtyřech krocích</h2>
+  <p class="lead">FluffySim má spoustu tlačítek. První den ti stačí znát tyhle čtyři věci.</p>
+  <ol class="steps"><li><h3>Podívej se na ni</h3><p>Zvol <b>JESUS TAKE THE WHEEL</b>. Tvou roli hraje bot a kamera ho sleduje, takže uvidíš, kde pak máš být ty.</p></li><li><h3>Nech se provést</h3><p>Zvol <b>Learn</b>. Hýbeš se už ty, ale kruh na zemi ukazuje, kam máš jít, šipka ukazuje cestu a panel říká, co dělat. Hodně mechanik tenhle režim podporuje, ale zatím ne všechny.</p></li><li><h3>Trénuj</h3><p>Zvol <b>Practice</b>. Žádná nápověda a většinou pokaždé jiné přidělení. Stiskni <b>Restart</b> a jsi zpátky na začátku mechaniky, i s připravenými cooldowny. Na voice chatu si nikdo nepovzdechne.</p></li><li><h3>Přiveď kamarády</h3><p>Zvol <b>Multiplayer</b>. Přes kód se připojí až sedm kamarádů a volná místa obsadí boti.</p></li></ol>
+  
+  <details><summary>Další nastavení, až se rozkoukáš</summary><dl><div><dt>God Mode</dt><dd>Chyby, které by tě zabily, pokus neukončí. Výjimkou je, když by padla celá party.</dd></div><div><dt>Pause</dt><dd>Zastav pokus a prohlédni si, kde kdo stojí.</dd></div><div><dt>Boti Easy a Hard</dt><dd>Mění to, jak se boti pohybují, ne strategii.</dd></div><div><dt>Skrytí party</dt><dd>Pro chvíli, kdy ti začne docházet, že místo vlastního přemýšlení jen běháš za botem.</dd></div><div><dt>Volba přidělení</dt><dd>V některých fightech si můžeš říct o konkrétní debuff, marker nebo úkol ve strategii.</dd></div><div><dt>Zpomalení</dt><dd>Learn Mode umí zpomalit fight až na polovinu kolem chvil, kdy se musíš pohnout.</dd></div></dl></details>
+</section>
+
+<section class="band" id="fights">
+  <h2>Které fighty tu najdeš</h2>
+  <p class="lead">Strategie jsou ty, které se hrají v Japonsku: Elemental a Mana. Rozklikni si fight a uvidíš všechny mechaniky.</p>
+  <ul class="key"><li>Každá značka je jedna mechanika.</li><li><i class="s-v"></i><span><b>Ověřeno</b>: porovnáno se záznamy skutečného fightu</span></li><li><i class="s-p"></i><span><b>Hratelné</b>: hotové a vyzkoušené, ale zatím neporovnané se záznamem</span></li><li><i class="s-a"></i><span><b>Alfa</b>: hratelné od začátku do konce, ale časování, pozice botů nebo detaily se ještě můžou změnit</span></li><li><i class="s-n"></i><b>Chybí</b></li></ul>
+  <div class="fights">
+    <details class="fight">
+      <summary><span class="name">Futures Rewritten<small>Bude v první verzi do prohlížeče</small></span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 z 12</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 z 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="1">P1 Fatebreaker</th><td>Fall of Faith</td><td class="s s-v">Ověřeno</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P2 Usurper of Frost</th><td>Diamond Dust</td><td class="s s-v">Ověřeno</td><td class="s s-v">Ověřeno</td></tr><tr><td>Mirror, Mirror</td><td class="s s-v">Ověřeno</td><td class="s s-v">Ověřeno</td></tr><tr><td>Light Rampant</td><td class="s s-v">Ověřeno</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Oracle of Darkness</th><td>Ultimate Relativity <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Apocalypse <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 Gaia a Shiva</th><td>Darklit Dragonsong</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Crystallize Time <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P5 Pandora</th><td>Fulgent Blade <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Paradise Regained</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Polarizing Strikes</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Pandora’s Box (enrage)</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">Dancing Mad<small>Bude v první verzi do prohlížeče</small></span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-v"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">4 z 15</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-p"></i><i class="s-p"></i><i class="s-p"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 z 15</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1</th><td>Graven Image 1 <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Graven Image 2 <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Graven Image 3 <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2</th><td>Forsaken <em>Learn Mode</em></td><td class="s s-n">Chybí</td><td class="s s-v">Ověřeno</td></tr><tr><td>Trine <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3</th><td>Elements <em>Learn Mode</em></td><td class="s s-n">Chybí</td><td class="s s-p">Hratelné</td></tr><tr><td>Limit Cut <em>Learn Mode</em></td><td class="s s-n">Chybí</td><td class="s s-p">Hratelné</td></tr><tr><td>Black Hole <em>Learn Mode</em></td><td class="s s-n">Chybí</td><td class="s s-p">Hratelné</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4</th><td>Kefka Says <em>Learn Mode</em></td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P5</th><td>Ultima Repeater</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr><tr><td>Flood</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr><tr><td>Maddening Orchestra</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr><tr><td>Celestriad</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr><tr><td>Exaflares</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr><tr><td>Forsaken a Forsaken Null</td><td class="s s-n">Chybí</td><td class="s s-a">Alfa</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Omega Protocol</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i><i class="s-n"></i><i class="s-a"></i><i class="s-n"></i><i class="s-n"></i></span><span class="count">12 z 17</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">zatím nic</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 Omega</th><td>Program Loop <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Pantokrator <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P2 Omega-M/F</th><td>Party Synergy <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Limitless Synergy <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P3 Omega Reconfigured</th><td>Transition <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Hello, World <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Oversampled Wave Cannon <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 Blue Screen</th><td>Blue Screen <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">P5 Run: Dynamis</th><td>Delta <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Sigma <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Omega <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 Alpha Omega</th><td>Cosmo Memory</td><td class="s s-n">Chybí</td><td class="s s-n">Chybí</td></tr><tr><td>Cosmo Arrow a Cosmo Dive</td><td class="s s-n">Chybí</td><td class="s s-n">Chybí</td></tr><tr><td>Unlimited Wave Cannon a Wave Cannon</td><td class="s s-n">Chybí</td><td class="s s-n">Chybí</td></tr><tr><td>Cosmo Arrow a Wave Cannon</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Cosmo Meteor</td><td class="s s-n">Chybí</td><td class="s s-n">Chybí</td></tr><tr><td>Magic Number</td><td class="s s-n">Chybí</td><td class="s s-n">Chybí</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">Dragonsong’s Reprise</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-a"></i></span><span class="count">23 z 23</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">zatím nic</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 The Holy See</th><td>Hyperdimensional Slash</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Playstation</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Pure of Heart</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 King Thordan</th><td>Strength of the Ward, 1. část</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Strength of the Ward, 2. část</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Sanctity of the Ward, 1. část: Sacred Severs</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Sanctity of the Ward, 2. část: meteory <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Nidhogg</th><td>Dive from Grace <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Geirskogul towery <em>Learn Mode</em></td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P4 Eyes</th><td>Eyes</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Záchrana Haurchefanta</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P5 Alternate Thordan</th><td>Wrath of the Heavens</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Death of the Heavens</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P6 Double Dragons</th><td>Wyrmsbreath 1</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Akh Afah a Hallowed Wings 1</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Wroth Flames</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Akh Afah a Hallowed Wings 2</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Wyrmsbreath 2</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Cauterize</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P7 Dragon-king Thordan</th><td>Exaflare’s Edge</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Akh Morn’s Edge</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Gigaflare’s Edge</td><td class="s s-v">Ověřeno</td><td class="s s-n">Chybí</td></tr><tr><td>Morn Afah’s Edge</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Epic of Alexander</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">12 z 12</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i><i class="s-v"></i></span><span class="count">12 z 12</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">P1 Living Liquid</th><td>Jagd Dolls</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Protean Waves</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">Intermission 1</th><td>Limit Cut</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 Brute Justice a Cruise Chaser</th><td>Nisi, voda a blesky</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">Intermission 2</th><td>Temporal Stasis</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Alexander Prime</th><td>Inception Formation</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Wormhole Formation <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="5">P4 Perfect Alexander</th><td>Forced March (Final Word)</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Fate Calibration α</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Fate Calibration β</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Exatrines</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr><tr><td>Temporal Prison</td><td class="s s-a">Alfa</td><td class="s s-v">Ověřeno</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Weapon’s Refrain</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">11 z 11</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">zatím nic</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 Garuda</th><td>Friction (od pullu)</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Midruda</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Waking Garuda</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">I1</th><td>Ifrit Dash</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P2 Ifrit</th><td>Infernal Nails a oba Crimson Cyclony</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="2">P3 Titan</th><td>Waking Titan</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Woken Titan a Mario Kart</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P4 The Ultima Weapon</th><td>Ultimate Predation</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Ultimate Annihilation</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Ultimate Suppression</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Primal Roulette</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody></table></div>
+    </details>
+    <details class="fight">
+      <summary><span class="name">The Unending Coil of Bahamut</span><span class="tracks"><span class="track"><b>Elemental</b><span class="pips" aria-hidden="true"><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i><i class="s-a"></i></span><span class="count">15 z 15</span></span><span class="track"><b>Mana</b><span class="pips" aria-hidden="true"></span><span class="count">zatím nic</span></span></span></summary>
+      <div class="scroll"><table><thead><tr><th scope="col">Fáze</th><th scope="col">Mechanika</th><th scope="col">Elemental</th><th scope="col">Mana</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">P1 Twintania</th><td>Twistery a Fireball</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Liquid Hell a Hatch</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Heavensfall</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="4">P2 Nael deus Darnus</th><td>Quotes <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Bahamut’s Favor <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Divebombs</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Seventh Umbral Era</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="6">P3 Bahamut Prime</th><td>Quickmarch Trio</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Blackfire Trio</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Fellruin Trio</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Heavensfall Trio</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Tenstrike Trio</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr><tr><td>Grand Octet</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P4 Adds</th><td>Twintania a Nael <em>Learn Mode</em></td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="1">P5 Golden Bahamut</th><td>Exaflares, Akh Morn a Morn Afah</td><td class="s s-a">Alfa</td><td class="s s-n">Chybí</td></tr></tbody></table></div>
+    </details>
+  </div>
+  <p>V menu najdeš i původní scénáře z AnoMechu, některé se severoamerickými a evropskými strategiemi. <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/SUPPORTED-ENCOUNTERS.md">Celý seznam</a></p>
+</section>
+
+<section class="band tint" id="install">
+  <h2>Instalace pluginu</h2>
+  <p class="lead">Potřebuješ <a href="https://goatcorp.github.io/">XIVLauncher</a> se zapnutým Dalamudem. Jestli používáš AnoMech, nejdřív ho vypni: ty dva nesmí nikdy běžet zároveň.</p>
+  <div class="split">
+    <ol class="numbered"><li>Spusť hru přes XIVLauncher a napiš do chatu <code>/xlsettings</code>.</li><li>Otevři <b>Experimental</b> a najdi <b>Custom Plugin Repositories</b>. Přidej tuhle adresu, zkontroluj, že je zapnutá, a ulož to:<div class="address"><code id="repo">https://raw.githubusercontent.com/KathyAuteberry/plogons/refs/heads/master/mostly-harmless.json</code><button type="button" id="copy" data-done="Zkopírováno" hidden>Kopírovat</button></div></li><li>Napiš <code>/xlplugins</code>, vyhledej <b>FluffySim</b> a stiskni <b>Install</b>.</li><li>Běž do pokoje v hostinci a napiš <code>/fluffysim</code>. Vyber fight, svou roli a strategii a stiskni <b>Start</b>.</li></ol>
+    
+  </div>
+  <p class="notice">Až budeš končit, stiskni <b>Return to inn</b> nebo <b>Leave</b> a počkej, než budeš zpátky v hostinci. Zavřením okna se pokus neukončí.</p>
+  <p><a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/README.md">Přečíst si celý návod</a></p>
+</section>
+
+<section class="band" id="friends">
+  <h2>Hraj s kamarády</h2>
+  <p class="lead">Žádný server nastavovat nemusíš. Všichni potřebují plugin ve stejné verzi a musí být v pokoji v hostinci.</p>
+  <ol class="steps three"><li><h3>Založ hru</h3><p>Jeden z vás otevře <code>/fluffysim</code>, zvolí <b>Multiplayer</b>, stiskne <b>Host</b> a pošle ostatním kód.</p></li><li><h3>Připojte se</h3><p>Ostatní zvolí <b>Multiplayer</b>, zadají kód a stisknou <b>Join</b>.</p></li><li><h3>Začněte</h3><p>Hostitel vybere fight a strategii. Prázdná místa obsadí boti a na další pokus zůstanete všichni spolu.</p></li></ol>
+  <p>Multiplayer je nový a některé fighty ho zatím nepodporují; ty jsou zašedlé. Pause, Learn Mode a JESUS TAKE THE WHEEL fungují, jen když hraješ sólo. Server je v Japonsku. <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/AnoMech.Relay.Host/README.md">Radši si rozběhnout vlastní server</a></p>
+</section>
+
+<section class="band tint" id="questions">
+  <h2>Co se hodí vědět</h2>
+  <details id="web-files" open><summary>Proč verze do prohlížeče potřebuje moji vlastní hru?</summary><p>Arény, bossové, efekty a hudba patří Square Enix, takže je FluffySim Web neobsahuje. Vybereš svoji složku s FFXIV a stránka si z ní přečte, co tvůj fight potřebuje. Soubory si nechá v prohlížeči, takže příště začneš rychleji. Z tvojí hry se nikam nic nenahrává. Chrome a podobné prohlížeče se můžou zeptat, jestli chceš složku „nahrát“; je to jen jejich výraz pro to, že ji stránka smí číst.</p></details>
+  <details id="web-needs"><summary>Na čem verze do prohlížeče poběží?</summary><p>Na počítači s nainstalovaným FFXIV; telefony a tablety nemají složku hry, ze které by se dalo číst. První fight se na rychlém počítači připravuje asi 3 minuty a zabere asi 350 MB, k tomu se napoprvé stáhne něco přes 100 MB. Zatím je vyzkoušená jen v prohlížečích z rodiny Chromium, kam patří Chrome a Edge.</p></details>
+  <details id="server"><summary>Posílá plugin něco na servery FFXIV?</summary><p>Fight běží na tvém počítači a FluffySim je postavený tak, aby se simulovaný fight na servery hry nedostal. Je to ochrana, ne slib, že je používání úplně bez rizika. Dokud jsi v simulaci, některé běžné online události, třeba změny v party a ready checky, se nemusí ukázat, dokud neodejdeš.</p></details>
+  <details id="real"><summary>Je to přesně jako skutečný fight?</summary><p>Ne vždycky. Mechaniky označené „Ověřeno“ mají časování, pozice a přidělení porovnané se záznamy skutečného fightu. Část poškození a časování je pořád jen přibližná a fungují jen akce, které jsou pro mechaniky důležité, ne celá tvoje rotace.</p></details>
+  <details id="offline"><summary>Můžu trénovat bez přihlášení?</summary><p>Ano. S načteným pluginem se odhlas na titulní obrazovku, počkej deset sekund a zvol <b>FluffySim offline mode</b>. Před prvním použitím si zazálohuj nastavení postavy a přečti si, <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/README.md#title-screen-offline-practice">jak offline režim funguje</a>.</p></details>
+  <details id="anomech"><summary>Už používám AnoMech. Můžu přejít?</summary><p>Ano. Než nainstaluješ FluffySim, AnoMech vypni; nastavení se ti přenese při prvním spuštění. Podrobnosti najdeš v <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/user-guide/INSTALLATION.md#upgrade-from-anomech">postupu přechodu</a>.</p></details>
+  <details id="help"><summary>Něco nefunguje nebo tu chybí fight. Jak můžu pomoct?</summary><p>Nahlas to na <a href="https://github.com/KathyAuteberry/FluffySim/issues">GitHubu</a> a připiš fight, svou roli a strategii. A <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/CONTRIBUTING.md">takhle můžeš pomoct</a> s fighty, které tu ještě nejsou.</p></details>
+</section>
+</main>
+
+<footer class="band">
+  <p>FluffySim vytváří Kathy Auteberry a přispěvatelé. Staví na <a href="https://github.com/anomek/AnoMech">AnoMechu od Anomeka a přispěvatelů</a> a využívá i práci z <a href="https://github.com/Evernow/AnoMech">Evernowova forku</a> a z <a href="https://github.com/Asunnya/AsuMech">AsuMechu</a>.</p>
+  <p>Jeho <a href="https://github.com/KathyAuteberry/FluffySim">zdrojový kód</a> je otevřený pod licencí <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a>. Mrkni i na <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">informace o dílech třetích stran</a>.</p>
+  <p>Nezávislý komunitní projekt, který nemá nic společného se Square Enix. FINAL FANTASY XIV a jeho herní obsah patří příslušným vlastníkům. Tahle stránka nemá žádné trackery a nenačítá nic z jiných webů.</p>
+</footer>
+<script>
+for (const link of document.querySelectorAll('.languages a')) {
+  link.onclick = () => {
+    try { localStorage.setItem('language', link.hreflang); } catch {}
+    link.hash = location.hash;
+  };
+}
+{
+  // Only a convenience: the address can be selected and copied without it.
+  const button = document.getElementById('copy');
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
+      .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
+  }
+}
+</script>
+</body>
+</html>

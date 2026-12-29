@@ -3,7 +3,10 @@ import { fights } from './fights.mjs';
 
 const REPO_URL = 'https://raw.githubusercontent.com/KathyAuteberry/plogons/refs/heads/master/mostly-harmless.json';
 const DOCS = 'https://github.com/KathyAuteberry/FluffySim/blob/master/';
+// The guides exist in English and Japanese.
+const guides = (lang) => `${DOCS}docs/user-guide/${lang === 'ja' ? 'ja/' : ''}`;
 const IN_WEB = ['fru', 'dmu'];
+const SITE = 'https://www.fluffysim.net/';
 
 // The usual spread: tanks north and south, healers west and east, melee south, ranged north.
 const SEATS = [
@@ -85,23 +88,43 @@ function fight({ id, strategies, state }, t) {
     </details>`;
 }
 
+// Only the front page (English) chooses, so a link to /ja/ or /cs/ always opens what it says. It stands
+// in the head, before anything is drawn. Arriving from another page of the site means that the switch was
+// used, which still holds where the browser keeps no storage.
+const choose = (codes) => `<script>
+{
+  const others = ${JSON.stringify(codes.filter((c) => c !== 'en'))};
+  let chosen = null;
+  try { chosen = localStorage.getItem('language'); } catch {}
+  const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (!chosen && !document.referrer.startsWith(location.origin + '/'))
+    chosen = navigator.languages.map((l) => l.toLowerCase().split('-')[0]).find((l) => l === 'en' || others.includes(l));
+  if (others.includes(chosen) && !cameBack) {
+    document.documentElement.style.display = 'none';
+    location.replace(chosen + '/' + location.search + location.hash);
+  }
+}
+</script>
+`;
+
 const wrap = (figures) => (figures ? `<div class="shots">${figures}</div>` : '');
 
 /** @param {{t: object, languages: {code: string, name: string, path: string}[], shots: Set<string>, draft: boolean}} options */
 export function page({ t, languages, shots, draft }) {
   const list = (items) => items.map((x) => `<li>${x}</li>`).join('');
   const pair = ([title, body]) => `<li><h3>${title}</h3><p>${body}</p></li>`;
-  const others = languages.filter((l) => l.code !== t.lang);
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>${t.title}</title>
+${t.lang === 'en' ? choose(languages.map((l) => l.code)) : ''}<title>${t.title}</title>
 <meta name="description" content="${t.description}">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.description}">
+${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.path}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${SITE}">
 <link rel="icon" href="{root}icon.png">
 <link rel="stylesheet" href="{root}style.css">
 </head>
@@ -111,7 +134,9 @@ export function page({ t, languages, shots, draft }) {
   <a class="brand" href="#main"><img src="{root}icon.png" alt="" width="40" height="40">FluffySim</a>
   <nav aria-label="${t.nav.label}">
     <a href="#play">${t.nav.play}</a><a href="#fights">${t.nav.fights}</a><a href="#install">${t.nav.install}</a><a href="#friends">${t.nav.friends}</a>
-    ${others.map((l) => `<a href="{root}${l.path}" lang="${l.code}" hreflang="${l.code}">${l.name}</a>`).join('')}
+  </nav>
+  <nav class="languages" aria-label="${t.nav.languages}">
+    ${languages.map((l) => `<a href="{root}${l.path || './'}" lang="${l.code}" hreflang="${l.code}"${l.code === t.lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}
   </nav>
 </header>
 <main id="main">
@@ -159,7 +184,7 @@ export function page({ t, languages, shots, draft }) {
   <div class="fights">
     ${fights.map((f) => fight(f, t)).join('\n    ')}
   </div>
-  <p>${t.fights.other} <a href="${DOCS}docs/user-guide/SUPPORTED-ENCOUNTERS.md">${t.fights.otherLink}</a></p>
+  <p>${t.fights.other} <a href="${guides(t.lang)}SUPPORTED-ENCOUNTERS.md">${t.fights.otherLink}</a></p>
 </section>
 
 <section class="band tint" id="install">
@@ -170,7 +195,7 @@ export function page({ t, languages, shots, draft }) {
     ${shot('window', t, shots, draft)}
   </div>
   <p class="notice">${t.install.leave}</p>
-  <p><a href="${DOCS}docs/user-guide/README.md">${t.install.guide}</a></p>
+  <p><a href="${guides(t.lang)}README.md">${t.install.guide}</a></p>
 </section>
 
 <section class="band" id="friends">
@@ -192,6 +217,12 @@ export function page({ t, languages, shots, draft }) {
   <p>${t.footer.legal} ${t.footer.privacy}</p>
 </footer>
 <script>
+for (const link of document.querySelectorAll('.languages a')) {
+  link.onclick = () => {
+    try { localStorage.setItem('language', link.hreflang); } catch {}
+    link.hash = location.hash;
+  };
+}
 {
   // Only a convenience: the address can be selected and copied without it.
   const button = document.getElementById('copy');
