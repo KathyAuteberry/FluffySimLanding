@@ -14,6 +14,7 @@ const SEATS = [
   ['MT', 'tank', 0], ['ST', 'tank', 180], ['H1', 'healer', 270], ['H2', 'healer', 90],
   ['D1', 'dps', 225], ['D2', 'dps', 135], ['D3', 'dps', 315], ['D4', 'dps', 45],
 ];
+// Without scripts. With them every visit starts on another seat, see below the arena.
 const FIRST_SEAT = 'D3';
 const at = (degrees, radius) => {
   const a = (degrees * Math.PI) / 180;
@@ -31,11 +32,13 @@ function arena(t) {
     const [sx, sy] = at(angle, 62);
     const [ax, ay] = at(angle, 88);
     const [bx, by] = at(angle, 140);
+    // Below its cat, but clear of the arrow in the north and of the waymarks in the south.
+    const [lx, ly] = { 0: [x + 88, y - 7], 135: [x - 14, y + 68], 180: [x + 88, y + 12], 225: [x + 14, y + 68] }[angle] ?? [x, y + 68];
     return `<g class="seat ${role}" id="seat-${name}">
         <circle class="spread" cx="${x}" cy="${y}" r="50"/>
         <g class="guide"><path d="M${ax} ${ay}L${bx} ${by}" marker-end="url(#tip)"/><circle class="goal" cx="${x}" cy="${y}" r="45"/><circle class="timer" cx="${x}" cy="${y}" r="45" pathLength="100" transform="rotate(-90 ${x} ${y})"/></g>
         <g class="walk" style="--dx:${sx - x}px;--dy:${sy - y}px"><g transform="translate(${x} ${y})"><path class="cat" d="M-26-5-23-33-8-19Q0-22 8-19L23-33 26-5Q29 26 0 26-29 26-26-5Z"/><text y="9">${name}</text></g></g>
-        <text class="you" x="${x}" y="${y + 68}">${t.arena.you}</text>
+        <text class="you" x="${lx}" y="${ly}">${t.arena.you}</text>
       </g>`;
   };
   return `<form class="arena" autocomplete="off">
@@ -57,7 +60,18 @@ function arena(t) {
       ${SEATS.map(([name, role]) => `<label class="${role}"><input type="radio" name="seat" value="${name}"${name === FIRST_SEAT ? ' checked' : ''}><span>${name}</span></label>`).join('')}
     </fieldset>
     <p>${t.arena.note}</p>
-  </form>`;
+  </form>
+  <script>
+{
+  // Right here, so that the first seat is never drawn and then swapped. Never the same seat twice in a row.
+  let last = null;
+  try { last = localStorage.getItem('seat'); } catch {}
+  const seats = [...document.querySelectorAll('[name=seat]')].filter((s) => s.value !== last);
+  const seat = seats[Math.floor(Math.random() * seats.length)];
+  seat.checked = true;
+  try { localStorage.setItem('seat', seat.value); } catch {}
+}
+</script>`;
 }
 
 const shotSize = { learn: [1700, 697], 'learn-close': [840, 630], web: [1990, 768], 'web-close': [760, 570], window: [779, 718] };
