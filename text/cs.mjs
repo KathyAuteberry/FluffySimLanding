@@ -53,6 +53,9 @@ export default bind({
     lead: 'FluffySim je tréninkový simulátor. Vyber si jednu mechaniku, vezmi si svou roli a opakuj ji, kolikrát chceš. Místa, která nezaplní kamarádi, obsadí boti.',
     plugin: 'Nainstalovat plugin',
     web: 'Hrát v prohlížeči',
+    needs: 'Obojí je zdarma a na obojí potřebuješ počítač.',
+    send: 'Poslat si stránku do počítače',
+    sent: 'Odkaz zkopírován',
   },
   arena: {
     pick: 'Tvoje místo',
@@ -63,16 +66,17 @@ export default bind({
 
   play: {
     title: 'Hrát můžeš dvěma způsoby',
+    facts: ['Fighty', 'Potřebuješ', 'První spuštění'],
     plugin: {
+      safe: 'Je to bezpečné pro můj účet?',
       name: 'Plugin',
       where: 'Přímo ve hře a se vším, co FluffySim umí',
+      facts: ['Všech sedm ultimate raidů', 'XIVLauncher s Dalamudem', 'Čtyři krátké kroky přímo ve hře'],
       points: [
-        'Sedm ultimate raidů',
-        'Sedm botů, kteří nikdy nechtějí pauzu na záchod, repair ani změnu strategie',
         'Hraješ za vlastní postavu ve skutečných arénách',
         'HUD, nastavení i ostatní pluginy ti zůstanou',
         'Běží v pokoji v hostinci (inn), nebo i z titulní obrazovky bez přihlášení',
-        'Potřebuješ XIVLauncher s Dalamudem',
+        'Sedm botů, kteří nikdy nechtějí pauzu na záchod, repair ani změnu strategie',
       ],
       action: 'Jak ho nainstalovat',
     },
@@ -81,12 +85,11 @@ export default bind({
       where: 'V prohlížeči, bez instalace pluginu',
       soon: 'Už běží, i s multiplayerem. Zatím v angličtině.',
       start: 'Hrát v prohlížeči',
+      facts: ['Zatím dva ultimate raidy: Futures Rewritten a Dancing Mad', 'Počítač s nainstalovaným FFXIV a Chrome, Edge nebo jiný prohlížeč z rodiny Chromium', 'Asi 3 minuty na rychlém počítači a asi 450 MB'],
       points: [
-        'Do hry se nic neinstaluje, takže Yoshi-P nemusíš nic vysvětlovat',
-        'Zatím dva ultimate raidy: Futures Rewritten a Dancing Mad',
         'Mechaniky i boti fungují stejně jako v pluginu',
-        'Potřebuješ počítač, na kterém máš nainstalované vlastní FFXIV',
         'Soubory hry se čtou jen v prohlížeči a nikam se nenahrávají',
+        'Do hry se nic neinstaluje, takže Yoshi-P nemusíš nic vysvětlovat',
       ],
       action: 'Proč potřebuje tvoji hru',
     },
@@ -135,14 +138,15 @@ export default bind({
     mechanic: 'Mechanika',
     learn: 'Learn Mode',
     webSoon: 'I v prohlížeči',
-    other: 'V menu najdeš i původní scénáře z AnoMechu, některé se severoamerickými a evropskými strategiemi.',
+    other: 'V menu najdeš i scénáře z AnoMechu, projektu, na kterém FluffySim staví, některé se severoamerickými a evropskými strategiemi.',
     otherLink: 'Celý seznam',
   },
   fightNames,
 
   install: {
     title: 'Instalace pluginu',
-    before: 'Potřebuješ <a href="https://goatcorp.github.io/">XIVLauncher</a> se zapnutým Dalamudem. Jestli používáš AnoMech, nejdřív ho vypni: ty dva nesmí nikdy běžet zároveň.',
+    before: 'Potřebuješ <a href="https://goatcorp.github.io/">XIVLauncher</a> se zapnutým Dalamudem.',
+    anomech: 'Už používáš AnoMech, projekt, na kterém FluffySim staví? Nejdřív ho vypni: ty dva nesmí nikdy běžet zároveň. <a href="#anomech">Jak přejít</a>',
     steps: [
       'Spusť hru přes XIVLauncher a napiš do chatu <code>/xlsettings</code>.',
       'Otevři <b>Experimental</b> a najdi <b>Custom Plugin Repositories</b>. Přidej tuhle adresu, zkontroluj, že je zapnutá, a ulož to:',
@@ -151,6 +155,7 @@ export default bind({
     ],
     copy: 'Kopírovat',
     copied: 'Zkopírováno',
+    copyFailed: 'Stiskni Ctrl+C',
     leave: 'Až budeš končit, stiskni <b>Return to inn</b> nebo <b>Leave</b> a počkej, než budeš zpátky v hostinci. Zavřením okna se pokus neukončí.',
     guide: 'Přečíst si celý návod',
   },
@@ -174,7 +179,7 @@ export default bind({
         'Arény, bossové, efekty a hudba patří Square Enix, takže je FluffySim Web neobsahuje. Vybereš svoji složku s FFXIV a stránka si z ní přečte, co tvůj fight potřebuje. Soubory si nechá v prohlížeči, takže příště začneš rychleji. Z tvojí hry se nikam nic nenahrává. Chrome a podobné prohlížeče se můžou zeptat, jestli chceš složku „nahrát“; je to jen jejich výraz pro to, že ji stránka smí číst.'],
       ['web-needs', 'Na čem verze do prohlížeče běží?',
         'Na počítači s nainstalovaným FFXIV; telefony a tablety nemají složku hry, ze které by se dalo číst. První fight se na rychlém počítači připravuje asi 3 minuty a zabere asi 350 MB, k tomu se napoprvé stáhne něco přes 100 MB. Zatím je vyzkoušená jen v prohlížečích z rodiny Chromium, kam patří Chrome a Edge.'],
-      ['server', 'Posílá plugin něco na servery FFXIV?',
+      ['server', 'Je plugin bezpečný pro můj účet?',
         'Fight běží na tvém počítači a FluffySim je postavený tak, aby se simulovaný fight na servery hry nedostal. Je to ochrana, ne slib, že je používání úplně bez rizika. Dokud jsi v simulaci, některé běžné online události, třeba změny v party a ready checky, se nemusí ukázat, dokud neodejdeš.'],
       ['real', 'Je to přesně jako skutečný fight?',
         'Ne vždycky. Mechaniky označené „Ověřeno“ mají časování, pozice a přidělení porovnané se záznamy skutečného fightu. Část poškození a časování je pořád jen přibližná a fungují jen akce, které jsou pro mechaniky důležité, ne celá tvoje rotace.'],
@@ -187,12 +192,17 @@ export default bind({
     ],
   },
 
+  closing: {
+    title: 'Sedm botů už na tebe čeká',
+    text: 'Mají na to celý den. Jsou to boti.',
+  },
+
   shots: {
     todo: 'Screenshot teprve bude',
     enlarge: 'Zobrazit v plné velikosti',
     close: 'Zavřít',
     learn: ['Learn Mode v pluginu', 'Learn Mode ve hře: kruh na zemi, šipka a panel s dalším krokem.'],
-    window: ['Okno FluffySimu v pokoji v hostinci', 'Okno FluffySimu v pokoji v hostinci s vybraným fightem, rolí a strategií.'],
+    window: ['Okno FluffySimu v pokoji v hostinci', 'Okno FluffySimu v pokoji v hostinci s vybranou mechanikou Forsaken z Dancing Mad a strategií.'],
     web: ['Futures Rewritten v prohlížeči', 'FluffySim Web s fightem Futures Rewritten v prohlížeči.'],
   },
 

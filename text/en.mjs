@@ -16,6 +16,9 @@ export default {
     lead: 'FluffySim is a practice simulator. Pick one mechanic, take your role and play it as often as you like. Bots fill every seat your friends don’t.',
     plugin: 'Install the plugin',
     web: 'Play in the browser',
+    needs: 'Both are free, and both need a computer.',
+    send: 'Send this page to my computer',
+    sent: 'Link copied',
   },
   arena: {
     pick: 'Your seat',
@@ -26,16 +29,17 @@ export default {
 
   play: {
     title: 'Two ways to play',
+    facts: ['Fights', 'You need', 'First start'],
     plugin: {
+      safe: 'Is it safe for my account?',
       name: 'The plugin',
       where: 'Inside the game, with everything FluffySim has',
+      facts: ['All seven ultimates', 'XIVLauncher with Dalamud', 'Four short steps inside the game'],
       points: [
-        'Seven ultimates',
-        'Seven bots who never ask for a bio break, a repair or a strategy change',
         'You play your own character, in the real arenas',
         'You keep your own HUD, your settings and your other plugins',
         'Runs in an inn room, or from the title screen without logging in',
-        'Needs XIVLauncher with Dalamud',
+        'Seven bots who never ask for a bio break, a repair or a strategy change',
       ],
       action: 'How to install it',
     },
@@ -44,12 +48,11 @@ export default {
       where: 'In your browser, with no plugin to install',
       soon: 'Open now, multiplayer included',
       start: 'Play in the browser',
+      facts: ['Two ultimates so far: Futures Rewritten and Dancing Mad', 'A computer with FFXIV installed, and Chrome, Edge or another Chromium browser', 'About 3 minutes on a fast computer, and about 450 MB'],
       points: [
-        'Nothing to install in the game, so nothing to explain to Yoshi-P',
-        'Starts with two ultimates: Futures Rewritten and Dancing Mad',
         'The mechanics and the bots work as they do in the plugin',
-        'Needs a computer with your own copy of FFXIV installed',
         'Your game files are read in the browser and never uploaded',
+        'Nothing to install in the game, so nothing to explain to Yoshi-P',
       ],
       action: 'Why it needs your game',
     },
@@ -98,7 +101,7 @@ export default {
     mechanic: 'Mechanic',
     learn: 'Learn Mode',
     webSoon: 'Also in the browser',
-    other: 'AnoMech’s own scenarios are in the menu too, some of them with North American and European strategies.',
+    other: 'The menu also has the scenarios of AnoMech, the project FluffySim builds on, some of them with North American and European strategies.',
     otherLink: 'See the full list',
   },
   fightNames: {
@@ -180,7 +183,8 @@ export default {
 
   install: {
     title: 'Install the plugin',
-    before: 'You need <a href="https://goatcorp.github.io/">XIVLauncher</a> with Dalamud turned on. If you use AnoMech, disable it first: the two must never run together.',
+    before: 'You need <a href="https://goatcorp.github.io/">XIVLauncher</a> with Dalamud turned on.',
+    anomech: 'Already using AnoMech, the project FluffySim builds on? Disable it first: the two must never run together. <a href="#anomech">How to switch</a>',
     steps: [
       'Start the game through XIVLauncher and type <code>/xlsettings</code> in the chat.',
       'Open <b>Experimental</b> and find <b>Custom Plugin Repositories</b>. Add this address, make sure it is enabled, and save:',
@@ -189,6 +193,7 @@ export default {
     ],
     copy: 'Copy',
     copied: 'Copied',
+    copyFailed: 'Press Ctrl+C',
     leave: 'When you are done, press <b>Return to inn</b> or <b>Leave</b> and wait until you are back in the inn. Closing the window does not end the run.',
     guide: 'Read the full guide',
   },
@@ -212,7 +217,7 @@ export default {
         'The arenas, bosses, effects and music belong to Square Enix, so FluffySim Web doesn’t come with them. You choose your FFXIV folder, and the page reads what your fight needs. It keeps those files in your browser, so the next visit starts faster. Nothing from your game is uploaded. Chrome and similar browsers may ask whether to “upload” the folder; that is only their word for letting a page read it.'],
       ['web-needs', 'What does the browser version run on?',
         'A computer with FFXIV installed; phones and tablets have no game folder to read. The first fight takes about 3 minutes to prepare on a fast computer and about 350 MB of space, on top of a first download of a little over 100 MB. So far it has only been tried in Chromium browsers, the family Chrome and Edge belong to.'],
-      ['server', 'Does the plugin send anything to the FFXIV servers?',
+      ['server', 'Is the plugin safe for my account?',
         'The fight runs on your own computer, and FluffySim is built to keep the simulated fight from reaching the game’s servers. That is a protection, not a promise that using it is free of risk. While you are in a simulation, some normal online events, such as party changes and ready checks, may not appear until you leave.'],
       ['real', 'Is it exactly like the real fight?',
         'Not always. Mechanics marked “Verified” have their timings, positions and assignments checked against recordings of the real fight. Some damage and timing is still approximate, and only the actions that matter for the mechanics work, not your whole rotation.'],
@@ -225,12 +230,17 @@ export default {
     ],
   },
 
+  closing: {
+    title: 'Seven bots are waiting for you',
+    text: 'They have all day. They are bots.',
+  },
+
   shots: {
     todo: 'Screenshot to come',
     enlarge: 'Show at full size',
     close: 'Close',
     learn: ['Learn Mode in the plugin', 'Learn Mode in the game: the ring on the ground, the arrow and the panel with the next step.'],
-    window: ['The FluffySim window in an inn room', 'The FluffySim window in an inn room, with the fight, role and strategy chosen.'],
+    window: ['The FluffySim window in an inn room', 'The FluffySim window in an inn room, with Dancing Mad’s Forsaken and a strategy chosen.'],
     web: ['Futures Rewritten in the browser', 'FluffySim Web playing Futures Rewritten in a browser.'],
   },
 

@@ -60,14 +60,16 @@ function arena(t) {
   </form>`;
 }
 
-const shotSize = { learn: [1700, 697], web: [1990, 811], window: [779, 718] };
+const shotSize = { learn: [1700, 697], 'learn-close': [840, 630], web: [1990, 768], 'web-close': [760, 570], window: [779, 718] };
 
 function shot(name, t, have, draft) {
-  const [width, height] = shotSize[name];
   const [title, alt] = t.shots[name];
-  const picture = `<img src="{root}shots/${name}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
-  // The window is readable as it is; the wide ones are shrunk to the page and open at full size.
-  const shown = name === 'window' ? picture : `<a href="{root}shots/${name}.webp" title="${t.shots.enlarge}">${picture}</a>`;
+  // The window is readable as it is; the wide ones show a close-up and open whole, at full size.
+  const wide = name !== 'window';
+  const shownName = wide ? `${name}-close` : name;
+  const [width, height] = shotSize[shownName];
+  const picture = `<img src="{root}shots/${shownName}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+  const shown = wide ? `<a href="{root}shots/${name}.webp" title="${t.shots.enlarge}" data-size="${shotSize[name]}">${picture}</a>` : picture;
   if (have.has(name)) return `<figure class="shot">${shown}<figcaption>${title}</figcaption></figure>`;
   return !draft ? '' : `<figure class="shot todo"><div><b>${t.shots.todo}</b><span>shots/${name}.webp</span></div><figcaption>${title}</figcaption></figure>`;
 }
@@ -81,17 +83,20 @@ function fight({ id, strategies, state }, t) {
   const track = (strategy, i) => {
     const marks = states.map((s) => s[i]);
     const done = marks.filter((s) => s !== '-').length;
-    return `<span class="track"><b>${f.strategy[strategy]}</b><span class="pips" aria-hidden="true">${done ? marks.map((s) => `<i class="s-${s === '-' ? 'n' : s}"></i>`).join('') : ''}</span><span class="count">${done ? f.summary(done, marks.length) : f.none}</span></span>`;
+    return `<span class="track"><b>${f.strategy[strategy]}</b><span class="pips" aria-hidden="true">${done ? marks.map((s) => `<i class="s-${s === '-' ? 'n' : s}"></i>`).join('') : ''}</span><span class="count">${done ? f.summary(done, marks.length) : f.none}</span>${done ? `<small>${madeOf(i)}</small>` : ''}</span>`;
   };
+  // What the total is made of, so that a row of alphas doesn't read as finished.
+  const madeOf = (i) => ['v', 'p', 'a'].map((s) => [states.filter((x) => x[i] === s).length, f.state[s]])
+    .filter(([n]) => n).map(([n, name]) => `${name} ${n}`).join(' · ');
   const tag = IN_WEB.includes(id) ? f.webSoon : '';
   let n = 0;
   const rows = mechanics.map(([phase, list]) => list.map((mechanic, i) => {
     const s = states[n++];
-    return `<tr>${i ? '' : `<th scope="rowgroup" rowspan="${list.length}">${phase}</th>`}<td>${mechanic}${s.endsWith('L') ? ` <em>${f.learn}</em>` : ''}</td>${strategies.map((_, k) => `<td class="s s-${s[k] === '-' ? 'n' : s[k]}">${f.state[s[k]]}</td>`).join('')}</tr>`;
+    return `${i ? '' : `<tr class="phase"><th scope="rowgroup" colspan="${1 + strategies.length}">${phase}</th></tr>`}<tr>${i ? '' : `<th class="side" scope="rowgroup" rowspan="${list.length}">${phase}</th>`}<td>${mechanic}${s.endsWith('L') ? ` <em>${f.learn}</em>` : ''}</td>${strategies.map((_, k) => `<td class="s s-${s[k] === '-' ? 'n' : s[k]}">${f.state[s[k]]}</td>`).join('')}</tr>`;
   }).join('')).map((r) => `<tbody>${r}</tbody>`).join('');
   return `<details class="fight">
       <summary><span class="name">${name}${tag ? `<small>${tag}</small>` : ''}</span><span class="tracks">${strategies.map(track).join('')}</span></summary>
-      <div class="scroll"><table><thead><tr><th scope="col">${f.phase}</th><th scope="col">${f.mechanic}</th>${strategies.map((s) => `<th scope="col">${f.strategy[s]}</th>`).join('')}</tr></thead>${rows}</table></div>
+      <div class="scroll"><table><thead><tr><th class="side" scope="col">${f.phase}</th><th scope="col">${f.mechanic}</th>${strategies.map((s) => `<th scope="col">${f.strategy[s]}</th>`).join('')}</tr></thead>${rows}</table></div>
     </details>`;
 }
 
@@ -114,12 +119,12 @@ const choose = (codes) => `<script>
 </script>
 `;
 
-const wrap = (figures) => (figures ? `<div class="shots">${figures}</div>` : '');
-
 /** @param {{t: object, languages: {code: string, name: string, path: string}[], shots: Set<string>, draft: boolean}} options */
 export function page({ t, languages, shots, draft }) {
   const list = (items) => items.map((x) => `<li>${x}</li>`).join('');
   const pair = ([title, body]) => `<li><h3>${title}</h3><p>${body}</p></li>`;
+  const facts = (values) => `<dl class="facts">${t.play.facts.map((label, i) => `<div><dt>${label}</dt><dd>${values[i]}</dd></div>`).join('')}</dl>`;
+  const start = `<a class="button" href="#install">${t.hero.plugin}</a><a class="button" href="${WEB}">${t.hero.web}</a>`;
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
@@ -130,6 +135,12 @@ ${t.lang === 'en' ? choose(languages.map((l) => l.code)) : ''}<title>${t.title}<
 <meta name="description" content="${t.description}">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.description}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${t.lang === 'en' ? '' : `${t.lang}/`}">
+<meta property="og:image" content="${SITE}preview/${t.lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.path}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${SITE}">
 <link rel="icon" href="{root}icon.png">
@@ -152,7 +163,9 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
     <img src="{root}fluffysim.webp" alt="" width="320" height="320">
     <h1>${t.hero.title}</h1>
     <p>${t.hero.lead}</p>
-    <div class="actions"><a class="button" href="#install">${t.hero.plugin}</a><a class="button second" href="${WEB}">${t.hero.web}</a></div>
+    <div class="actions">${start}</div>
+    <p class="needs">${t.hero.needs}</p>
+    <button class="send" type="button" id="send" data-done="${t.hero.sent}" hidden>${t.hero.send}</button>
   </div>
   ${arena(t)}
 </section>
@@ -161,15 +174,20 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
   <h2>${t.play.title}</h2>
   <div class="ways">
     <article>
+      ${shot('learn', t, shots, draft)}
       <h3>${t.play.plugin.name}</h3>
       <p>${t.play.plugin.where}</p>
+      ${facts(t.play.plugin.facts)}
       <ul>${list(t.play.plugin.points)}</ul>
       <a class="button" href="#install">${t.play.plugin.action}</a>
+      <a class="more" href="#server">${t.play.plugin.safe}</a>
     </article>
     <article class="web" id="web">
+      ${shot('web', t, shots, draft)}
       <h3>${t.play.web.name}</h3>
       <p>${t.play.web.where}</p>
       <p class="soon">${t.play.web.soon}</p>
+      ${facts(t.play.web.facts)}
       <ul>${list(t.play.web.points)}</ul>
       <a class="button" href="${WEB}">${t.play.web.start}</a>
       <a class="more" href="#web-files">${t.play.web.action}</a>
@@ -187,7 +205,6 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
   <h2>${t.modes.title}</h2>
   <p class="lead">${t.modes.lead}</p>
   <ol class="steps">${t.modes.steps.map(pair).join('')}</ol>
-  ${wrap(shot('learn', t, shots, draft) + shot('web', t, shots, draft))}
   <details><summary>${t.modes.moreTitle}</summary><dl>${t.modes.more.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
 </section>
 
@@ -203,13 +220,14 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
 
 <section class="band tint" id="install">
   <h2>${t.install.title}</h2>
-  <p class="lead">${t.install.before}</p>
+  <p class="lead">${t.install.before} <a href="#server">${t.play.plugin.safe}</a></p>
+  <p class="notice">${t.install.anomech}</p>
   <div class="split">
-    <ol class="numbered">${t.install.steps.map((s, i) => `<li>${s}${i === 1 ? `<div class="address"><code id="repo">${REPO_URL}</code><button type="button" id="copy" data-done="${t.install.copied}" hidden>${t.install.copy}</button></div>` : ''}</li>`).join('')}</ol>
+    <ol class="numbered">${t.install.steps.map((s, i) => `<li>${s}${i === 1 ? `<div class="address"><code id="repo">${REPO_URL}</code><button type="button" id="copy" data-done="${t.install.copied}" data-failed="${t.install.copyFailed}" aria-live="polite" hidden>${t.install.copy}</button></div>` : ''}</li>`).join('')}</ol>
     ${shot('window', t, shots, draft)}
   </div>
   <p class="notice">${t.install.leave}</p>
-  <p><a href="${guides(t.lang)}README.md">${t.install.guide}</a></p>
+  <p><a class="tap" href="${guides(t.lang)}README.md">${t.install.guide}</a></p>
 </section>
 
 <section class="band" id="friends">
@@ -223,6 +241,12 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
   <h2>${t.questions.title}</h2>
   ${t.questions.items.map(([id, q, a]) => `<details id="${id}"${id === 'web-files' ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n  ')}
 </section>
+
+<section class="closing band">
+  <h2>${t.closing.title}</h2>
+  <p>${t.closing.text}</p>
+  <div class="actions">${start}</div>
+</section>
 </main>
 
 <footer class="band">
@@ -230,7 +254,7 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
   <p>${t.footer.licence}</p>
   <p>${t.footer.legal} ${t.footer.privacy}</p>
 </footer>
-<dialog id="full"><button type="button" title="${t.shots.close}"><img alt=""></button></dialog>
+<dialog id="full"><img alt=""><button type="button" aria-label="${t.shots.close}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></dialog>
 <script>
 for (const link of document.querySelectorAll('.languages a')) {
   link.onclick = () => {
@@ -238,14 +262,46 @@ for (const link of document.querySelectorAll('.languages a')) {
     link.hash = location.hash;
   };
 }
+const say = (button, text) => {
+  button.dataset.label ??= button.textContent;
+  button.textContent = text;
+  clearTimeout(button.timer);
+  button.timer = setTimeout(() => { button.textContent = button.dataset.label; }, 2500);
+};
 {
   // Only a convenience: the address can be selected and copied without it.
   const button = document.getElementById('copy');
-  if (navigator.clipboard) {
+  const address = document.getElementById('repo');
+  button.hidden = false;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      say(button, button.dataset.done);
+    } catch {
+      getSelection().selectAllChildren(address);
+      say(button, button.dataset.failed);
+    }
+  };
+}
+{
+  // Neither version runs on a phone, so a phone can pass the page on.
+  const button = document.getElementById('send');
+  if (matchMedia('(pointer: coarse) and (hover: none)').matches && (navigator.share || navigator.clipboard)) {
     button.hidden = false;
-    button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
-      .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
+    button.onclick = () => (navigator.share
+      ? navigator.share({ title: document.title, url: location.href.split('#')[0] }).catch(() => {})
+      : navigator.clipboard.writeText(location.href.split('#')[0]).then(() => say(button, button.dataset.done), () => {}));
   }
+}
+{
+  // A link to an answer opens it.
+  const open = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details')) target.open = true;
+  };
+  addEventListener('hashchange', open);
+  for (const link of document.querySelectorAll('a[href^="#"]')) link.addEventListener('click', () => setTimeout(open));
+  open();
 }
 {
   // Without it the link simply opens the picture.
@@ -258,8 +314,7 @@ for (const link of document.querySelectorAll('.languages a')) {
       const small = link.querySelector('img');
       picture.src = link.href;
       picture.alt = small.alt;
-      picture.width = small.getAttribute('width');
-      picture.height = small.getAttribute('height');
+      [picture.width, picture.height] = link.dataset.size.split(',');
       full.showModal();
       full.scrollTo((full.scrollWidth - full.clientWidth) / 2, (full.scrollHeight - full.clientHeight) / 2);
     };

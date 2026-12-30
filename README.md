@@ -23,8 +23,12 @@ Screenshots that don't exist yet are left out. `node build.mjs --draft` marks th
 ## Screenshots
 
 WebP in `site/shots/`: `learn` (Learn Mode in the plugin), `web` (FluffySim Web in a browser) and `window` (the
-`/fluffysim` window). Taken alone with bots, without chat or other players' names. `shotSize` in `page.mjs` holds
+`/fluffysim` window). The cards show `learn-close` and `web-close`, cut from the first two; a click opens the whole
+picture, so make a new cut with every new picture. Taken alone with bots, without chat or other players' names. `shotSize` in `page.mjs` holds
 their pixel sizes: change it together with a picture.
+
+`site/preview/<code>.jpg` (1200x630) is what a chat shows for a link to the page: the title, the mascot and the arena
+of that language. Make it again when one of them changes.
 
 ## FluffySim Web
 
