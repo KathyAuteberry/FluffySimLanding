@@ -175,6 +175,12 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
       <a class="more" href="#web-files">${t.play.web.action}</a>
     </article>
   </div>
+  <div class="together">
+    <h3>${t.play.together.title}</h3>
+    <p>${t.play.together.text}</p>
+    <p>${t.play.together.needs}</p>
+    <a class="button" href="#friends">${t.play.together.action}</a>
+  </div>
 </section>
 
 <section class="band tint" id="learn">

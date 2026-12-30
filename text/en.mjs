@@ -42,7 +42,7 @@ export default {
     web: {
       name: 'FluffySim Web',
       where: 'In your browser, with no plugin to install',
-      soon: 'Open now, solo for the moment. Multiplayer follows.',
+      soon: 'Open now, multiplayer included',
       start: 'Play in the browser',
       points: [
         'Nothing to install in the game, so nothing to explain to Yoshi-P',
@@ -52,6 +52,12 @@ export default {
         'Your game files are read in the browser and never uploaded',
       ],
       action: 'Why it needs your game',
+    },
+    together: {
+      title: 'Yes, plugin and browser play together',
+      text: 'One of you is in the game, another in a browser, and you still wipe to the same mechanic. Anyone can host, the others join with a code, and bots take the empty seats.',
+      needs: 'As soon as someone plays in the browser, you can choose between Futures Rewritten and Dancing Mad. The plugin has to be up to date.',
+      action: 'How to play together',
     },
   },
 
@@ -189,10 +195,10 @@ export default {
 
   friends: {
     title: 'Play with friends',
-    lead: 'There is no server to set up. Everyone needs the plugin in the same version and has to be in an inn room.',
+    lead: 'There is no server to set up. Everyone needs the same version of FluffySim. With the plugin you have to be in an inn room; in the browser you only open the page.',
     steps: [
-      ['Host', 'One of you opens <code>/fluffysim</code>, picks <b>Multiplayer</b>, presses <b>Host</b> and sends the code to the others.'],
-      ['Join', 'The others pick <b>Multiplayer</b>, type the code and press <b>Join</b>.'],
+      ['Host', 'One of you opens <code>/fluffysim</code> and picks <b>Multiplayer</b>, or opens <b>Play together</b> in the browser, then presses <b>Host</b> and sends the code to the others.'],
+      ['Join', 'The others open the same place in their plugin or browser, type the code and press <b>Join</b>.'],
       ['Start', 'The host picks the fight and the strategy. Bots take the empty seats, and everyone stays together for the next try.'],
     ],
     limits: 'Multiplayer is new, and some fights don’t support it yet; those are greyed out. Pause, Learn Mode and JESUS TAKE THE WHEEL only work when you play alone. The server is in Japan.',

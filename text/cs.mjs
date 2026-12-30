@@ -79,7 +79,7 @@ export default bind({
     web: {
       name: 'FluffySim Web',
       where: 'V prohlížeči, bez instalace pluginu',
-      soon: 'Už běží, zatím sólo a v angličtině. Multiplayer přijde později.',
+      soon: 'Už běží, i s multiplayerem. Zatím v angličtině.',
       start: 'Hrát v prohlížeči',
       points: [
         'Do hry se nic neinstaluje, takže Yoshi-P nemusíš nic vysvětlovat',
@@ -89,6 +89,12 @@ export default bind({
         'Soubory hry se čtou jen v prohlížeči a nikam se nenahrávají',
       ],
       action: 'Proč potřebuje tvoji hru',
+    },
+    together: {
+      title: 'Ano, plugin a prohlížeč hrají spolu',
+      text: 'Jeden je ve hře, druhý v prohlížeči a stejně wipnete na stejné mechanice. Hostovat může kdokoli, ostatní se připojí kódem a volná místa obsadí boti.',
+      needs: 'Jakmile někdo hraje v prohlížeči, vybíráte mezi Futures Rewritten a Dancing Mad. Plugin musí být aktuální.',
+      action: 'Jak hrát spolu',
     },
   },
 
@@ -151,10 +157,10 @@ export default bind({
 
   friends: {
     title: 'Hraj s kamarády',
-    lead: 'Žádný server nastavovat nemusíš. Všichni potřebují plugin ve stejné verzi a musí být v pokoji v hostinci.',
+    lead: 'Žádný server nastavovat nemusíš. Všichni potřebují stejnou verzi FluffySimu. S pluginem musíš být v pokoji v hostinci, v prohlížeči stačí otevřít stránku.',
     steps: [
-      ['Založ hru', 'Jeden z vás otevře <code>/fluffysim</code>, zvolí <b>Multiplayer</b>, stiskne <b>Host</b> a pošle ostatním kód.'],
-      ['Připojte se', 'Ostatní zvolí <b>Multiplayer</b>, zadají kód a stisknou <b>Join</b>.'],
+      ['Založ hru', 'Jeden z vás otevře <code>/fluffysim</code> a zvolí <b>Multiplayer</b>, nebo v prohlížeči otevře <b>Play together</b>. Pak stiskne <b>Host</b> a pošle ostatním kód.'],
+      ['Připojte se', 'Ostatní otevřou totéž v pluginu nebo v prohlížeči, zadají kód a stisknou <b>Join</b>.'],
       ['Začněte', 'Hostitel vybere fight a strategii. Prázdná místa obsadí boti a na další pokus zůstanete všichni spolu.'],
     ],
     limits: 'Multiplayer je nový a některé fighty ho zatím nepodporují; ty jsou zašedlé. Pause, Learn Mode a JESUS TAKE THE WHEEL fungují, jen když hraješ sólo. Server je v Japonsku.',
