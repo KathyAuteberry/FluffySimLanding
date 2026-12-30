@@ -109,7 +109,7 @@ export default {
         ['P1 フェイトブレイカー', [m('シンソイルセヴァー', 'Fall of Faith')]],
         ['P2 シヴァ・ミトロン', [m('ダイアモンドダスト', 'Diamond Dust'), m('鏡の国', 'Mirror, Mirror'), m('光の暴走', 'Light Rampant')]],
         ['P3 闇の巫女', [m('時間圧縮・絶', 'Ultimate Relativity'), m('アポカリプス', 'Apocalypse')]],
-        ['P4 ガイアとシヴァ', [m('光と闇の竜詩', 'Darklit Dragonsong'), m('時間結晶', 'Crystallize Time')]],
+        ['P4 シヴァ・ミトロン＆闇の巫女', [m('光と闇の竜詩', 'Darklit Dragonsong'), m('時間結晶', 'Crystallize Time')]],
         ['P5 パンドラ・ミトロン', [m('光塵の剣', 'Fulgent Blade'), m('パラダイスリゲインド', 'Paradise Regained'), m('星霊の剣', 'Polarizing Strikes'), m('パンドラの櫃（時間切れ）', 'Pandora’s Box (enrage)')]],
       ],
     },
@@ -118,7 +118,7 @@ export default {
       mechanics: [
         ['P1', [m('神々の像（1回目）', 'Graven Image 1'), m('神々の像（2回目）', 'Graven Image 2'), m('神々の像（3回目）', 'Graven Image 3')]],
         ['P2', [m('ミッシング', 'Forsaken'), m('トライン', 'Trine')]],
-        ['P3', [m('バウル・オブ・アゴニー', 'Elements'), m('アルテマブラスター', 'Limit Cut'), m('ブラックホール', 'Black Hole')]],
+        ['P3', [m('バウル・オブ・アゴニー', 'Elements'), m('アルテマブラスター（サイコロ）', 'Limit Cut'), m('ブラックホール', 'Black Hole')]],
         ['P4', [m('グランドクロス〜マジックアウト', 'Kefka Says')]],
         ['P5', [m('連続アルテマ', 'Ultima Repeater'), m('フラッド', 'Flood'), m('狂気のオーケストラ', 'Maddening Orchestra'), m('スリースターズ', 'Celestriad'), m('混沌の終末（エクサフレア）', 'Exaflares'), m('ミッシングとミッシング・ゼロ', 'Forsaken and Forsaken Null')]],
       ],
