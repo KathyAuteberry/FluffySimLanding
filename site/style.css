@@ -135,6 +135,7 @@ nav a:hover { text-decoration: underline; }
 .ways ul { margin: 8px 0 24px; padding-left: 20px; }
 .ways li { margin: 8px 0; }
 .ways .button { margin-top: auto; }
+.ways .more { margin-top: 14px; }
 .soon { background: var(--gold); color: #1a1446; font-weight: 700; border-radius: 8px; padding: 4px 12px; margin: 4px 0 8px; }
 
 .steps { margin-bottom: 32px; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }

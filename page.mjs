@@ -6,6 +6,7 @@ const DOCS = 'https://github.com/KathyAuteberry/FluffySim/blob/master/';
 // The guides exist in English and Japanese.
 const guides = (lang) => `${DOCS}docs/user-guide/${lang === 'ja' ? 'ja/' : ''}`;
 const IN_WEB = ['fru', 'dmu'];
+const WEB = 'https://play.fluffysim.net';
 const SITE = 'https://www.fluffysim.net/';
 
 // The usual spread: tanks north and south, healers west and east, melee south, ranged north.
@@ -151,7 +152,7 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
     <img src="{root}fluffysim.webp" alt="" width="320" height="320">
     <h1>${t.hero.title}</h1>
     <p>${t.hero.lead}</p>
-    <div class="actions"><a class="button" href="#install">${t.hero.plugin}</a><a class="button second" href="#web">${t.hero.web}</a></div>
+    <div class="actions"><a class="button" href="#install">${t.hero.plugin}</a><a class="button second" href="${WEB}">${t.hero.web}</a></div>
   </div>
   ${arena(t)}
 </section>
@@ -170,7 +171,8 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
       <p>${t.play.web.where}</p>
       <p class="soon">${t.play.web.soon}</p>
       <ul>${list(t.play.web.points)}</ul>
-      <a class="button second" href="#web-files">${t.play.web.action}</a>
+      <a class="button" href="${WEB}">${t.play.web.start}</a>
+      <a class="more" href="#web-files">${t.play.web.action}</a>
     </article>
   </div>
 </section>

@@ -26,10 +26,10 @@ WebP in `site/shots/`: `learn` (Learn Mode in the plugin), `web` (FluffySim Web 
 `/fluffysim` window). Taken alone with bots, without chat or other players' names. `shotSize` in `page.mjs` holds
 their pixel sizes: change it together with a picture.
 
-## When FluffySim Web opens
+## FluffySim Web
 
-In every `text/*.mjs`: `hero.web`, `play.web.soon` and the two `web-…` questions. In `page.mjs`: point the hero's
-second button and the FluffySim Web card at its address.
+Its address is `WEB` in `page.mjs`. In every `text/*.mjs`, `play.web.soon` says what it can't do yet, `play.web.points`
+and `IN_WEB` which fights it has: change them when that changes.
 
 ## Publishing
 

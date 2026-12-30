@@ -43,7 +43,7 @@ export default bind({
   languageName: 'Čeština',
   title: 'FluffySim: trénuj ultimate raidy z FFXIV',
   description:
-    'Trénuj mechaniky ultimate raidů z FINAL FANTASY XIV sólo nebo s kamarády, zbytek party doplní boti. Plugin pro Dalamud a brzy i verze do prohlížeče.',
+    'Trénuj mechaniky ultimate raidů z FINAL FANTASY XIV sólo nebo s kamarády, zbytek party doplní boti. Plugin pro Dalamud i verze do prohlížeče.',
   skip: 'Přeskočit na obsah',
 
   nav: { label: 'Na této stránce', languages: 'Jazyk', play: 'Jak hrát', fights: 'Fighty', install: 'Instalace', friends: 'S kamarády' },
@@ -52,7 +52,7 @@ export default bind({
     title: 'Trénuj ultimate raidy z FFXIV, sólo nebo s kamarády',
     lead: 'FluffySim je tréninkový simulátor. Vyber si jednu mechaniku, vezmi si svou roli a opakuj ji, kolikrát chceš. Místa, která nezaplní kamarádi, obsadí boti.',
     plugin: 'Nainstalovat plugin',
-    web: 'Verze do prohlížeče už brzy',
+    web: 'Hrát v prohlížeči',
   },
   arena: {
     pick: 'Tvoje místo',
@@ -79,10 +79,11 @@ export default bind({
     web: {
       name: 'FluffySim Web',
       where: 'V prohlížeči, bez instalace pluginu',
-      soon: 'Už brzy',
+      soon: 'Už běží, zatím sólo a v angličtině. Multiplayer přijde později.',
+      start: 'Hrát v prohlížeči',
       points: [
         'Do hry se nic neinstaluje, takže Yoshi-P nemusíš nic vysvětlovat',
-        'Začne se dvěma ultimate raidy: Futures Rewritten a Dancing Mad',
+        'Zatím dva ultimate raidy: Futures Rewritten a Dancing Mad',
         'Mechaniky i boti fungují stejně jako v pluginu',
         'Potřebuješ počítač, na kterém máš nainstalované vlastní FFXIV',
         'Soubory hry se čtou jen v prohlížeči a nikam se nenahrávají',
@@ -127,7 +128,7 @@ export default bind({
     phase: 'Fáze',
     mechanic: 'Mechanika',
     learn: 'Learn Mode',
-    webSoon: 'Bude v první verzi do prohlížeče',
+    webSoon: 'I v prohlížeči',
     other: 'V menu najdeš i původní scénáře z AnoMechu, některé se severoamerickými a evropskými strategiemi.',
     otherLink: 'Celý seznam',
   },
@@ -165,7 +166,7 @@ export default bind({
     items: [
       ['web-files', 'Proč verze do prohlížeče potřebuje moji vlastní hru?',
         'Arény, bossové, efekty a hudba patří Square Enix, takže je FluffySim Web neobsahuje. Vybereš svoji složku s FFXIV a stránka si z ní přečte, co tvůj fight potřebuje. Soubory si nechá v prohlížeči, takže příště začneš rychleji. Z tvojí hry se nikam nic nenahrává. Chrome a podobné prohlížeče se můžou zeptat, jestli chceš složku „nahrát“; je to jen jejich výraz pro to, že ji stránka smí číst.'],
-      ['web-needs', 'Na čem verze do prohlížeče poběží?',
+      ['web-needs', 'Na čem verze do prohlížeče běží?',
         'Na počítači s nainstalovaným FFXIV; telefony a tablety nemají složku hry, ze které by se dalo číst. První fight se na rychlém počítači připravuje asi 3 minuty a zabere asi 350 MB, k tomu se napoprvé stáhne něco přes 100 MB. Zatím je vyzkoušená jen v prohlížečích z rodiny Chromium, kam patří Chrome a Edge.'],
       ['server', 'Posílá plugin něco na servery FFXIV?',
         'Fight běží na tvém počítači a FluffySim je postavený tak, aby se simulovaný fight na servery hry nedostal. Je to ochrana, ne slib, že je používání úplně bez rizika. Dokud jsi v simulaci, některé běžné online události, třeba změny v party a ready checky, se nemusí ukázat, dokud neodejdeš.'],

@@ -6,7 +6,7 @@ export default {
   languageName: 'English',
   title: 'FluffySim: practise FFXIV ultimates',
   description:
-    'Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and soon a browser version.',
+    'Practise FINAL FANTASY XIV ultimate mechanics alone or with friends, with bots filling the party. A Dalamud plugin, and a browser version.',
   skip: 'Skip to the page',
 
   nav: { label: 'On this page', languages: 'Language', play: 'Ways to play', fights: 'Fights', install: 'Install', friends: 'With friends' },
@@ -15,7 +15,7 @@ export default {
     title: 'Practise FFXIV ultimates, alone or with friends',
     lead: 'FluffySim is a practice simulator. Pick one mechanic, take your role and play it as often as you like. Bots fill every seat your friends don’t.',
     plugin: 'Install the plugin',
-    web: 'Browser version, coming soon',
+    web: 'Play in the browser',
   },
   arena: {
     pick: 'Your seat',
@@ -42,7 +42,8 @@ export default {
     web: {
       name: 'FluffySim Web',
       where: 'In your browser, with no plugin to install',
-      soon: 'Coming soon',
+      soon: 'Open now, solo for the moment. Multiplayer follows.',
+      start: 'Play in the browser',
       points: [
         'Nothing to install in the game, so nothing to explain to Yoshi-P',
         'Starts with two ultimates: Futures Rewritten and Dancing Mad',
@@ -90,7 +91,7 @@ export default {
     phase: 'Phase',
     mechanic: 'Mechanic',
     learn: 'Learn Mode',
-    webSoon: 'In the first browser version',
+    webSoon: 'Also in the browser',
     other: 'AnoMech’s own scenarios are in the menu too, some of them with North American and European strategies.',
     otherLink: 'See the full list',
   },
@@ -203,7 +204,7 @@ export default {
     items: [
       ['web-files', 'Why does the browser version need my own copy of the game?',
         'The arenas, bosses, effects and music belong to Square Enix, so FluffySim Web doesn’t come with them. You choose your FFXIV folder, and the page reads what your fight needs. It keeps those files in your browser, so the next visit starts faster. Nothing from your game is uploaded. Chrome and similar browsers may ask whether to “upload” the folder; that is only their word for letting a page read it.'],
-      ['web-needs', 'What will the browser version run on?',
+      ['web-needs', 'What does the browser version run on?',
         'A computer with FFXIV installed; phones and tablets have no game folder to read. The first fight takes about 3 minutes to prepare on a fast computer and about 350 MB of space, on top of a first download of a little over 100 MB. So far it has only been tried in Chromium browsers, the family Chrome and Edge belong to.'],
       ['server', 'Does the plugin send anything to the FFXIV servers?',
         'The fight runs on your own computer, and FluffySim is built to keep the simulated fight from reaching the game’s servers. That is a protection, not a promise that using it is free of risk. While you are in a simulation, some normal online events, such as party changes and ready checks, may not appear until you leave.'],
