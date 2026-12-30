@@ -59,9 +59,12 @@ function arena(t) {
   </form>`;
 }
 
+const shotSize = { learn: [1700, 697], web: [1990, 811], window: [779, 718] };
+
 function shot(name, t, have, draft) {
+  const [width, height] = shotSize[name];
   const [title, alt] = t.shots[name];
-  if (have.has(name)) return `<figure class="shot"><img src="{root}shots/${name}.webp" alt="${alt}" width="1600" height="900" loading="lazy"><figcaption>${title}</figcaption></figure>`;
+  if (have.has(name)) return `<figure class="shot"><img src="{root}shots/${name}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy"><figcaption>${title}</figcaption></figure>`;
   return !draft ? '' : `<figure class="shot todo"><div><b>${t.shots.todo}</b><span>shots/${name}.webp</span></div><figcaption>${title}</figcaption></figure>`;
 }
 

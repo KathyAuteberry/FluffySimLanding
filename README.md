@@ -20,16 +20,11 @@ Look at the result through a server (`python3 -m http.server -d site`), because 
 
 Screenshots that don't exist yet are left out. `node build.mjs --draft` marks their places; don't publish that one.
 
-## Screenshots wanted
+## Screenshots
 
-WebP, 1600×900, in `site/shots/`. Alone with bots, so no other player's name is in the picture; hide your own
-name and the chat.
-
-| File | What it should show |
-|---|---|
-| `learn.webp` | The plugin's Learn Mode in the middle of a mechanic: the ring on the ground, the arrow and the panel |
-| `window.webp` | The `/fluffysim` window in an inn room, with a fight, role and strategy chosen |
-| `web.webp` | FluffySim Web playing a Futures Rewritten mechanic, with the browser's frame visible |
+WebP in `site/shots/`: `learn` (Learn Mode in the plugin), `web` (FluffySim Web in a browser) and `window` (the
+`/fluffysim` window). Taken alone with bots, without chat or other players' names. `shotSize` in `page.mjs` holds
+their pixel sizes: change it together with a picture.
 
 ## When FluffySim Web opens
 

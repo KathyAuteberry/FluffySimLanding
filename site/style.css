@@ -143,10 +143,10 @@ nav a:hover { text-decoration: underline; }
 .steps li::before, .numbered li::before { content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: #1a1446; font-weight: 850; font-size: 20px; }
 .steps h3 { margin-top: 14px; }
 
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 36px 0; }
+.shots { display: grid; gap: 32px; margin: 36px 0; }
 .shot { margin: 0; }
-.shot img, .shot > div { display: grid; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 14px; }
-.shot > div { place-content: center; text-align: center; border: 3px dashed light-dark(#8d80dd, #7d74d6); color: var(--soft); }
+.shot img, .shot > div { display: grid; width: 100%; height: auto; border-radius: 14px; }
+.shot > div { aspect-ratio: 16/9; place-content: center; text-align: center; border: 3px dashed light-dark(#8d80dd, #7d74d6); color: var(--soft); }
 .shot span { font: 14px ui-monospace, Consolas, monospace; }
 figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
 
@@ -206,7 +206,7 @@ footer a { color: #ffd35c; }
   dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .hero, .ways, .steps, .steps.three, .shots, dl { grid-template-columns: minmax(0, 1fr); }
+  .hero, .ways, .steps, .steps.three, dl { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 30px; }
   .hero img { float: right; width: 84px; margin: 0 -6px 4px 6px; }
   .hero p { font-size: 18px; }
