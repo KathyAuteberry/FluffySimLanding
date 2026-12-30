@@ -126,7 +126,7 @@
   <h2>ギミックを覚える<wbr>4つのステップ</h2>
   <p class="lead">FluffySim にはボタンがたくさんありますが、初日に知っておきたいのはこの4つです。</p>
   <ol class="steps"><li><h3>まずは見る</h3><p><b>JESUS TAKE THE WHEEL</b> を選びます。ボットが自分のロールを動かし、カメラがそれを追うので、どこに立てばいいのかを見て確認できます。</p></li><li><h3>ガイドつきで動く</h3><p><b>Learn</b> を選びます。自分で動きながら、行き先は地面のリング、進む方向は矢印、やることはパネルで確認できます。多くのギミックで使えますが、すべてではありません。</p></li><li><h3>練習する</h3><p><b>Practice</b> を選びます。ガイドはなく、担当もたいてい毎回変わります。<b>Restart</b> を押せば、リキャストが戻った状態でギミックの最初からやり直せます。ボイスチャットでため息をつく人もいません。</p></li><li><h3>フレンドを呼ぶ</h3><p><b>Multiplayer</b> を選びます。フレンドは最大7人までコードで参加でき、空いた枠はボットが担当します。</p></li></ol>
-  <div class="shots"><figure class="shot"><img src="../shots/learn.webp" alt="ゲーム内の Learn Mode。地面のリングと矢印、次の動きを示すパネルが表示されています。" width="1700" height="697" loading="lazy"><figcaption>プラグイン版の Learn Mode</figcaption></figure><figure class="shot"><img src="../shots/web.webp" alt="ブラウザで絶もうひとつの未来を動かしている FluffySim Web。" width="1990" height="811" loading="lazy"><figcaption>ブラウザで動く絶もうひとつの未来</figcaption></figure></div>
+  <div class="shots"><figure class="shot"><a href="../shots/learn.webp" title="原寸で表示"><img src="../shots/learn.webp" alt="ゲーム内の Learn Mode。地面のリングと矢印、次の動きを示すパネルが表示されています。" width="1700" height="697" loading="lazy"></a><figcaption>プラグイン版の Learn Mode</figcaption></figure><figure class="shot"><a href="../shots/web.webp" title="原寸で表示"><img src="../shots/web.webp" alt="ブラウザで絶もうひとつの未来を動かしている FluffySim Web。" width="1990" height="811" loading="lazy"></a><figcaption>ブラウザで動く絶もうひとつの未来</figcaption></figure></div>
   <details><summary>慣れてきたら使いたい設定</summary><dl><div><dt>God Mode</dt><dd>本来なら戦闘不能になるミスをしても、練習が続きます。ただし、パーティが全滅するはずの場合は終了します。</dd></div><div><dt>Pause</dt><dd>練習を一時停止して、全員の立ち位置を確認できます。</dd></div><div><dt>ボットの Easy と Hard</dt><dd>変わるのはボットの動き方で、攻略法は同じです。</dd></div><div><dt>パーティを非表示</dt><dd>自分で考えず、ボットについて行っていただけだと気づき始めたときに。</dd></div><div><dt>担当を指定</dt><dd>コンテンツによっては、デバフやマーカー、攻略法での役割を指定できます。</dd></div><div><dt>スローモーション</dt><dd>Learn Mode では、動く必要がある場面の前後を半分の速度まで遅くできます。</dd></div></dl></details>
 </section>
 
@@ -202,6 +202,7 @@
   <p><a href="https://github.com/KathyAuteberry/FluffySim">ソースコード</a>は <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a> ライセンスで公開しています。<a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">第三者の著作物に関する表示</a>もご覧ください。</p>
   <p>スクウェア・エニックスとは関係のない、独立したコミュニティのプロジェクトです。FINAL FANTASY XIV とそのゲーム素材の権利は、それぞれの権利者に帰属します。 このページはトラッカーを使わず、ほかのサイトから何も読み込みません。</p>
 </footer>
+<dialog id="full"><button type="button" title="閉じる"><img alt=""></button></dialog>
 <script>
 for (const link of document.querySelectorAll('.languages a')) {
   link.onclick = () => {
@@ -217,6 +218,25 @@ for (const link of document.querySelectorAll('.languages a')) {
     button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
       .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
   }
+}
+{
+  // Without it the link simply opens the picture.
+  const full = document.getElementById('full');
+  const picture = full.querySelector('img');
+  for (const link of document.querySelectorAll('.shot a')) {
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const small = link.querySelector('img');
+      picture.src = link.href;
+      picture.alt = small.alt;
+      picture.width = small.getAttribute('width');
+      picture.height = small.getAttribute('height');
+      full.showModal();
+      full.scrollTo((full.scrollWidth - full.clientWidth) / 2, (full.scrollHeight - full.clientHeight) / 2);
+    };
+  }
+  full.onclick = () => full.close();
 }
 </script>
 </body>

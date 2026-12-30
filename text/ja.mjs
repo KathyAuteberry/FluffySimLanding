@@ -221,6 +221,8 @@ export default {
 
   shots: {
     todo: 'スクリーンショット準備中',
+    enlarge: '原寸で表示',
+    close: '閉じる',
     learn: ['プラグイン版の Learn Mode', 'ゲーム内の Learn Mode。地面のリングと矢印、次の動きを示すパネルが表示されています。'],
     window: ['宿屋の個室で開いた FluffySim のウィンドウ', '宿屋の個室で開いた FluffySim のウィンドウ。コンテンツ、ロール、攻略法が選ばれています。'],
     web: ['ブラウザで動く絶もうひとつの未来', 'ブラウザで絶もうひとつの未来を動かしている FluffySim Web。'],

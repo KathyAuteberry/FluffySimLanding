@@ -220,6 +220,8 @@ export default {
 
   shots: {
     todo: 'Screenshot to come',
+    enlarge: 'Show at full size',
+    close: 'Close',
     learn: ['Learn Mode in the plugin', 'Learn Mode in the game: the ring on the ground, the arrow and the panel with the next step.'],
     window: ['The FluffySim window in an inn room', 'The FluffySim window in an inn room, with the fight, role and strategy chosen.'],
     web: ['Futures Rewritten in the browser', 'FluffySim Web playing Futures Rewritten in a browser.'],

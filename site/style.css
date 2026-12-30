@@ -146,6 +146,12 @@ nav a:hover { text-decoration: underline; }
 .shots { display: grid; gap: 32px; margin: 36px 0; }
 .shot { margin: 0; }
 .shot img, .shot > div { display: grid; width: 100%; height: auto; border-radius: 14px; }
+.shot a { display: block; cursor: zoom-in; }
+#full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: #0b0820f0; }
+#full[open] { display: grid; }
+#full button { margin: auto; padding: 0; border: 0; background: none; cursor: zoom-out; }
+#full img { display: block; max-width: none; }
+html:has(#full[open]) { overflow: hidden; }
 .shot > div { aspect-ratio: 16/9; place-content: center; text-align: center; border: 3px dashed light-dark(#8d80dd, #7d74d6); color: var(--soft); }
 .shot span { font: 14px ui-monospace, Consolas, monospace; }
 figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }

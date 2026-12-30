@@ -126,7 +126,7 @@
   <h2>Nauč se mechaniku ve čtyřech krocích</h2>
   <p class="lead">FluffySim má spoustu tlačítek. První den ti stačí znát tyhle čtyři věci.</p>
   <ol class="steps"><li><h3>Podívej se na ni</h3><p>Zvol <b>JESUS TAKE THE WHEEL</b>. Tvou roli hraje bot a kamera ho sleduje, takže uvidíš, kde pak máš být ty.</p></li><li><h3>Nech se provést</h3><p>Zvol <b>Learn</b>. Hýbeš se už ty, ale kruh na zemi ukazuje, kam máš jít, šipka ukazuje cestu a panel říká, co dělat. Hodně mechanik tenhle režim podporuje, ale zatím ne všechny.</p></li><li><h3>Trénuj</h3><p>Zvol <b>Practice</b>. Žádná nápověda a většinou pokaždé jiné přidělení. Stiskni <b>Restart</b> a jsi zpátky na začátku mechaniky, i s připravenými cooldowny. Na voice chatu si nikdo nepovzdechne.</p></li><li><h3>Přiveď kamarády</h3><p>Zvol <b>Multiplayer</b>. Přes kód se připojí až sedm kamarádů a volná místa obsadí boti.</p></li></ol>
-  <div class="shots"><figure class="shot"><img src="../shots/learn.webp" alt="Learn Mode ve hře: kruh na zemi, šipka a panel s dalším krokem." width="1700" height="697" loading="lazy"><figcaption>Learn Mode v pluginu</figcaption></figure><figure class="shot"><img src="../shots/web.webp" alt="FluffySim Web s fightem Futures Rewritten v prohlížeči." width="1990" height="811" loading="lazy"><figcaption>Futures Rewritten v prohlížeči</figcaption></figure></div>
+  <div class="shots"><figure class="shot"><a href="../shots/learn.webp" title="Zobrazit v plné velikosti"><img src="../shots/learn.webp" alt="Learn Mode ve hře: kruh na zemi, šipka a panel s dalším krokem." width="1700" height="697" loading="lazy"></a><figcaption>Learn Mode v pluginu</figcaption></figure><figure class="shot"><a href="../shots/web.webp" title="Zobrazit v plné velikosti"><img src="../shots/web.webp" alt="FluffySim Web s fightem Futures Rewritten v prohlížeči." width="1990" height="811" loading="lazy"></a><figcaption>Futures Rewritten v prohlížeči</figcaption></figure></div>
   <details><summary>Další nastavení, až se rozkoukáš</summary><dl><div><dt>God Mode</dt><dd>Chyby, které by tě zabily, pokus neukončí. Výjimkou je, když by padla celá party.</dd></div><div><dt>Pause</dt><dd>Zastav pokus a prohlédni si, kde kdo stojí.</dd></div><div><dt>Boti Easy a Hard</dt><dd>Mění to, jak se boti pohybují, ne strategii.</dd></div><div><dt>Skrytí party</dt><dd>Pro chvíli, kdy ti začne docházet, že místo vlastního přemýšlení jen běháš za botem.</dd></div><div><dt>Volba přidělení</dt><dd>V některých fightech si můžeš říct o konkrétní debuff, marker nebo úkol ve strategii.</dd></div><div><dt>Zpomalení</dt><dd>Learn Mode umí zpomalit fight až na polovinu kolem chvil, kdy se musíš pohnout.</dd></div></dl></details>
 </section>
 
@@ -202,6 +202,7 @@
   <p>Jeho <a href="https://github.com/KathyAuteberry/FluffySim">zdrojový kód</a> je otevřený pod licencí <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a>. Mrkni i na <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">informace o dílech třetích stran</a>.</p>
   <p>Nezávislý komunitní projekt, který nemá nic společného se Square Enix. FINAL FANTASY XIV a jeho herní obsah patří příslušným vlastníkům. Tahle stránka nemá žádné trackery a nenačítá nic z jiných webů.</p>
 </footer>
+<dialog id="full"><button type="button" title="Zavřít"><img alt=""></button></dialog>
 <script>
 for (const link of document.querySelectorAll('.languages a')) {
   link.onclick = () => {
@@ -217,6 +218,25 @@ for (const link of document.querySelectorAll('.languages a')) {
     button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
       .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
   }
+}
+{
+  // Without it the link simply opens the picture.
+  const full = document.getElementById('full');
+  const picture = full.querySelector('img');
+  for (const link of document.querySelectorAll('.shot a')) {
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const small = link.querySelector('img');
+      picture.src = link.href;
+      picture.alt = small.alt;
+      picture.width = small.getAttribute('width');
+      picture.height = small.getAttribute('height');
+      full.showModal();
+      full.scrollTo((full.scrollWidth - full.clientWidth) / 2, (full.scrollHeight - full.clientHeight) / 2);
+    };
+  }
+  full.onclick = () => full.close();
 }
 </script>
 </body>

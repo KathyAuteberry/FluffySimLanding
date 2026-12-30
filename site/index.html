@@ -140,7 +140,7 @@
   <h2>Learn a mechanic in four steps</h2>
   <p class="lead">FluffySim has a lot of buttons. These are the four things worth knowing on your first day.</p>
   <ol class="steps"><li><h3>Watch it</h3><p>Choose <b>JESUS TAKE THE WHEEL</b>. A bot plays your role and the camera follows it, so you can see where you will have to be.</p></li><li><h3>Be guided through it</h3><p>Choose <b>Learn</b>. You move yourself, while a ring on the ground shows where to go, an arrow shows the way and a panel says what to do. Many mechanics have it, but not all.</p></li><li><h3>Practise it</h3><p>Choose <b>Practice</b>. No help, and usually new assignments each run. Press <b>Restart</b> and you are back at the start of the mechanic with your cooldowns ready. Nobody sighs on voice chat.</p></li><li><h3>Bring your friends</h3><p>Choose <b>Multiplayer</b>. Up to seven friends join with a code, and bots play the seats nobody takes.</p></li></ol>
-  <div class="shots"><figure class="shot"><img src="shots/learn.webp" alt="Learn Mode in the game: the ring on the ground, the arrow and the panel with the next step." width="1700" height="697" loading="lazy"><figcaption>Learn Mode in the plugin</figcaption></figure><figure class="shot"><img src="shots/web.webp" alt="FluffySim Web playing Futures Rewritten in a browser." width="1990" height="811" loading="lazy"><figcaption>Futures Rewritten in the browser</figcaption></figure></div>
+  <div class="shots"><figure class="shot"><a href="shots/learn.webp" title="Show at full size"><img src="shots/learn.webp" alt="Learn Mode in the game: the ring on the ground, the arrow and the panel with the next step." width="1700" height="697" loading="lazy"></a><figcaption>Learn Mode in the plugin</figcaption></figure><figure class="shot"><a href="shots/web.webp" title="Show at full size"><img src="shots/web.webp" alt="FluffySim Web playing Futures Rewritten in a browser." width="1990" height="811" loading="lazy"></a><figcaption>Futures Rewritten in the browser</figcaption></figure></div>
   <details><summary>More settings, for later</summary><dl><div><dt>God Mode</dt><dd>Mistakes that would kill you don’t end the run, unless the whole party would be down.</dd></div><div><dt>Pause</dt><dd>Freeze the run and look at where everyone stands.</dd></div><div><dt>Easy and Hard bots</dt><dd>Changes how the bots move, not the strategy.</dd></div><div><dt>Hide the party</dt><dd>For when it dawns on you that you’ve been following a bot instead of thinking for yourself.</dd></div><div><dt>Pick your assignment</dt><dd>In some fights you can ask for a certain debuff, marker or job in the strategy.</dd></div><div><dt>Slow motion</dt><dd>Learn Mode can slow the fight to half speed around the moments you have to move.</dd></div></dl></details>
 </section>
 
@@ -216,6 +216,7 @@
   <p>Its <a href="https://github.com/KathyAuteberry/FluffySim">source code</a> is open under the <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/LICENSE.md">AGPL-3.0-or-later</a> licence. See also the <a href="https://github.com/KathyAuteberry/FluffySim/blob/master/docs/legal/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
   <p>An independent community project, not affiliated with Square Enix. FINAL FANTASY XIV and its game assets belong to their respective owners. This page has no trackers and loads nothing from other sites.</p>
 </footer>
+<dialog id="full"><button type="button" title="Close"><img alt=""></button></dialog>
 <script>
 for (const link of document.querySelectorAll('.languages a')) {
   link.onclick = () => {
@@ -231,6 +232,25 @@ for (const link of document.querySelectorAll('.languages a')) {
     button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
       .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
   }
+}
+{
+  // Without it the link simply opens the picture.
+  const full = document.getElementById('full');
+  const picture = full.querySelector('img');
+  for (const link of document.querySelectorAll('.shot a')) {
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const small = link.querySelector('img');
+      picture.src = link.href;
+      picture.alt = small.alt;
+      picture.width = small.getAttribute('width');
+      picture.height = small.getAttribute('height');
+      full.showModal();
+      full.scrollTo((full.scrollWidth - full.clientWidth) / 2, (full.scrollHeight - full.clientHeight) / 2);
+    };
+  }
+  full.onclick = () => full.close();
 }
 </script>
 </body>

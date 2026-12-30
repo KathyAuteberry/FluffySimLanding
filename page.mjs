@@ -64,7 +64,10 @@ const shotSize = { learn: [1700, 697], web: [1990, 811], window: [779, 718] };
 function shot(name, t, have, draft) {
   const [width, height] = shotSize[name];
   const [title, alt] = t.shots[name];
-  if (have.has(name)) return `<figure class="shot"><img src="{root}shots/${name}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy"><figcaption>${title}</figcaption></figure>`;
+  const picture = `<img src="{root}shots/${name}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+  // The window is readable as it is; the wide ones are shrunk to the page and open at full size.
+  const shown = name === 'window' ? picture : `<a href="{root}shots/${name}.webp" title="${t.shots.enlarge}">${picture}</a>`;
+  if (have.has(name)) return `<figure class="shot">${shown}<figcaption>${title}</figcaption></figure>`;
   return !draft ? '' : `<figure class="shot todo"><div><b>${t.shots.todo}</b><span>shots/${name}.webp</span></div><figcaption>${title}</figcaption></figure>`;
 }
 
@@ -219,6 +222,7 @@ ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}
   <p>${t.footer.licence}</p>
   <p>${t.footer.legal} ${t.footer.privacy}</p>
 </footer>
+<dialog id="full"><button type="button" title="${t.shots.close}"><img alt=""></button></dialog>
 <script>
 for (const link of document.querySelectorAll('.languages a')) {
   link.onclick = () => {
@@ -234,6 +238,25 @@ for (const link of document.querySelectorAll('.languages a')) {
     button.onclick = () => navigator.clipboard.writeText(document.getElementById('repo').textContent)
       .then(() => { button.textContent = button.dataset.done; }, () => { button.hidden = true; });
   }
+}
+{
+  // Without it the link simply opens the picture.
+  const full = document.getElementById('full');
+  const picture = full.querySelector('img');
+  for (const link of document.querySelectorAll('.shot a')) {
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const small = link.querySelector('img');
+      picture.src = link.href;
+      picture.alt = small.alt;
+      picture.width = small.getAttribute('width');
+      picture.height = small.getAttribute('height');
+      full.showModal();
+      full.scrollTo((full.scrollWidth - full.clientWidth) / 2, (full.scrollHeight - full.clientHeight) / 2);
+    };
+  }
+  full.onclick = () => full.close();
 }
 </script>
 </body>

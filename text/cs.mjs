@@ -182,6 +182,8 @@ export default bind({
 
   shots: {
     todo: 'Screenshot teprve bude',
+    enlarge: 'Zobrazit v plné velikosti',
+    close: 'Zavřít',
     learn: ['Learn Mode v pluginu', 'Learn Mode ve hře: kruh na zemi, šipka a panel s dalším krokem.'],
     window: ['Okno FluffySimu v pokoji v hostinci', 'Okno FluffySimu v pokoji v hostinci s vybraným fightem, rolí a strategií.'],
     web: ['Futures Rewritten v prohlížeči', 'FluffySim Web s fightem Futures Rewritten v prohlížeči.'],
